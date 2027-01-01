@@ -3,7 +3,7 @@ title: "State sleeps, compute wakes: inside Cloudflare Computer and its agent ru
 description: "An architectural breakdown of cloudflare/computer, cloudflare-os, and the Agents SDK: what is ready for production, where FUSE sync breaks, and practical recommendations for teams building agent systems."
 date: 2027-01-02
 toc: true
-draft: true
+draft: false
 authors:
   - tieubao
 tags:
