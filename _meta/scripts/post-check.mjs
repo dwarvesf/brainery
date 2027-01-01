@@ -9,12 +9,15 @@
 
 import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
-import { basename, dirname, join, normalize, relative } from 'node:path'
+import { basename, dirname, join, normalize, relative, sep } from 'node:path'
 
 // Talk slide paths and budgets (checkTalk below).
 const SLIDE_DIR = /(^|[/(])assets\/[^/]+\/slides\//
 const SLIDE_MAX_BYTES = 500 * 1024
 const OG_MAX_BYTES = 300 * 1024
+const GIT_MAX_BUFFER = 64 * 1024 * 1024
+const dirRepoCache = new Map()
+const repoStateCache = new Map()
 
 const args = process.argv.slice(2)
 const strict = args.includes('--strict')
@@ -573,8 +576,8 @@ function pdfPages(abs) {
 }
 
 function vaultRoot(dir) {
-  const r = spawnSync('git', ['rev-parse', '--show-toplevel'], { cwd: dir, encoding: 'utf8' })
-  return r.status === 0 ? r.stdout.trim() : null
+  const root = findGitRoot(realpathSync(dir))
+  return root && loadGitState(root) ? root : null
 }
 
 function checkSvg(abs, warn) {
@@ -610,9 +613,62 @@ function checkSvg(abs, warn) {
   if (!/ui-monospace/.test(svg)) warn('svg-font-family', lineOf(root.index), 'font-family does not include ui-monospace', rel)
 }
 
+function findGitRoot(realDir) {
+  if (dirRepoCache.has(realDir)) return dirRepoCache.get(realDir)
+  const visited = []
+  let cur = realDir
+  let found = null
+  while (true) {
+    if (dirRepoCache.has(cur)) {
+      found = dirRepoCache.get(cur)
+      break
+    }
+    visited.push(cur)
+    if (existsSync(join(cur, '.git'))) {
+      found = cur
+      break
+    }
+    const parent = dirname(cur)
+    if (parent === cur) break
+    cur = parent
+  }
+  if (!found && (process.env.GIT_DIR || process.env.GIT_WORK_TREE)) {
+    const r = spawnSync('git', ['rev-parse', '--show-toplevel'], { cwd: realDir, encoding: 'utf8' })
+    if (r.status === 0) {
+      const top = r.stdout.trim()
+      if (top) {
+        const realTop = realpathSync(top)
+        if (realDir === realTop || realDir.startsWith(realTop + sep)) found = realTop
+      }
+    }
+  }
+  for (const d of visited) dirRepoCache.set(d, found)
+  return found
+}
+
+function loadGitState(root) {
+  if (repoStateCache.has(root)) return repoStateCache.get(root)
+  const opts = { cwd: root, encoding: 'utf8', maxBuffer: GIT_MAX_BUFFER }
+  const ls = spawnSync('git', ['ls-files', '-z'], opts)
+  if (ls.status !== 0) {
+    repoStateCache.set(root, null)
+    return null
+  }
+  const tracked = new Set(ls.stdout.split('\0').filter(Boolean))
+  const diff = spawnSync('git', ['diff', '--name-only', '--no-renames', '-z', 'HEAD'], opts)
+  const dirty = diff.status === 0 ? new Set(diff.stdout.split('\0').filter(Boolean)) : null
+  const state = { tracked, dirty }
+  repoStateCache.set(root, state)
+  return state
+}
+
 function isMergedClean(file) {
-  const run = (a) => spawnSync('git', a, { cwd: dirname(file), encoding: 'utf8' })
-  const tracked = run(['ls-files', '--error-unmatch', '--', file.split('/').pop()])
-  if (tracked.status !== 0) return false
-  return run(['diff', '--quiet', 'HEAD', '--', file.split('/').pop()]).status === 0
+  const realDir = realpathSync(dirname(file))
+  const root = findGitRoot(realDir)
+  if (!root) return false
+  const state = loadGitState(root)
+  if (!state || !state.dirty) return false
+  const rel = relative(root, join(realDir, basename(file))).split(sep).join('/')
+  const key = state.tracked.has(rel) ? rel : (process.platform === 'darwin' ? rel.normalize('NFC') : rel)
+  return state.tracked.has(key) && !state.dirty.has(key)
 }
