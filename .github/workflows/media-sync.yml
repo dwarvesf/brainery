@@ -68,11 +68,15 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          FILES=$(find . -not -path "./.git/*" \
+          files_nul=$(mktemp)
+          trap 'rm -f "${files_nul:-}"' EXIT
+          while IFS= read -r -d '' f; do
+            printf '%s\0' "${f#./}"
+          done < <(find . -not -path "./.git/*" \
             \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.gif" \
                -o -iname "*.webp" -o -iname "*.mp4" -o -iname "*.mov" -o -iname "*.avif" -o -iname "*.pdf" \) \
-            -type f | sed 's#^\./##')
-          [ -z "$FILES" ] && { echo "no media in tree"; exit 0; }
+            -type f -print0) > "$files_nul"
+          [ -s "$files_nul" ] || { echo "no media in tree"; exit 0; }
           # Media budget gate: every asset is compressed to the vault budget
           # (1600px stills, lossy gif, 1280px crf30 video, /ebook pdf) before
           # it reaches the bucket. Same script authors run locally.
@@ -80,17 +84,25 @@ jobs:
           # package versions the mirror has already dropped (404 on install).
           sudo apt-get update -qq
           sudo apt-get install -qq -y pngquant gifsicle webp ghostscript >/dev/null
-          echo "$FILES" | while read -r f; do
-            bash _meta/scripts/compress-media.sh "$f"
-          done
+          xargs -0 -P 4 -n 1 bash _meta/scripts/compress-media.sh < "$files_nul"
           npm i -g wrangler@4 >/dev/null 2>&1
-          echo "$FILES" | while read -r f; do
-            wrangler r2 object put "memo-vault-assets/$f" --file "$f" --remote
-          done
+          # shellcheck disable=SC2016
+          xargs -0 -P 6 -n 1 bash -c '
+            set -euo pipefail
+            f="$1"
+            for attempt in 1 2 3; do
+              if wrangler r2 object put "memo-vault-assets/$f" --file "$f" --remote; then
+                exit 0
+              fi
+              [ "$attempt" -lt 3 ] && sleep $((attempt * 2))
+            done
+            echo "::error file=$f::failed to upload $f to R2 after 3 attempts"
+            exit 1
+          ' _ < "$files_nul"
           # -f: compress-media.sh rewrote the working copy above, so the file
           # differs from the index and a plain git rm refuses it ("has local
           # modifications"). The compressed copy is what went to R2; strip it.
-          echo "$FILES" | while read -r f; do git rm -qf "$f"; done
+          xargs -0 git rm -qf -- < "$files_nul"
           git config user.name "media-sync"
           git config user.email "ops@d.foundation"
           TITLE="chore: media synced to R2 and stripped from the repo"
