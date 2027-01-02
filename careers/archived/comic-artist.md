@@ -1,4 +1,5 @@
 ---
+draft: true
 title: Comic artist & IP developer
 description: Develop IP characters and visual storytelling that amplify our research-first brand. Create engaging comics, illustrations, and character-driven content that makes complex technical topics accessible and builds community connection.
 date: 2025-05-30
@@ -11,8 +12,6 @@ tags:
   - brand
   - ip-development
   - full-time
-redirect:
-  - /comic-2025
 type: company
 topic: company
 ---
@@ -35,7 +34,7 @@ Want to see our research-first approach in action? Explore our [memo site](https
 
 For inspiration on how IP characters can evolve across platforms, check out [Neko character development](https://sticker.console.so) - from stickers to comics to community engagement.
 
-![](assets/neko-sticker.png)
+![](../open-positions/assets/neko-sticker.png)
 
 ## What you'll do
 
@@ -80,7 +79,7 @@ For inspiration on how IP characters can evolve across platforms, check out [Nek
 
 ## Our interview process
 
-![](assets/hiring-process.png)
+![](../open-positions/assets/hiring-process.png)
 
 **Screening** • **Portfolio review** • **Character development exercise** • **Team interview** • **Offer**
 
