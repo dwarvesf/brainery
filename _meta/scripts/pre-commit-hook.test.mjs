@@ -263,3 +263,143 @@ test('git worktree shares common hooks cache with zero HTTP requests', async () 
     rmSync(repo, { recursive: true, force: true })
   }
 })
+
+test('200 without ETag clears stale ci-lint.etag so subsequent requests do not send old If-None-Match', async () => {
+  const { repo, hook, cacheDir } = makeRepoWithHook()
+  const requests = []
+  let mode = 'v1'
+
+  try {
+    await withServer((req, res) => {
+      const inm = req.headers['if-none-match'] ?? null
+      requests.push(inm)
+      if (mode === 'v1') {
+        res.writeHead(200, { 'Content-Type': 'text/javascript', ETag: '"etag-v1"' })
+        res.end(stubScript('V1'))
+        return
+      }
+      if (mode === 'v2-no-etag') {
+        res.writeHead(200, { 'Content-Type': 'text/javascript' })
+        res.end(stubScript('V2'))
+        return
+      }
+      if (inm === '"etag-v1"') {
+        res.writeHead(304, { ETag: '"etag-v1"' })
+        res.end()
+        return
+      }
+      res.writeHead(200, { 'Content-Type': 'text/javascript', ETag: '"etag-v3"' })
+      res.end(stubScript('V3'))
+    }, async ({ url }) => {
+      const cacheScript = join(cacheDir, 'ci-lint.js')
+      const cacheEtag = join(cacheDir, 'ci-lint.etag')
+
+      const r1 = await runHook(hook, repo, { CI_LINT_URL: url })
+      assert.equal(r1.status, 0, r1.stderr)
+      assert.equal(readFileSync(cacheScript, 'utf8'), stubScript('V1'))
+      assert.equal(readFileSync(cacheEtag, 'utf8').trim(), '"etag-v1"')
+
+      mode = 'v2-no-etag'
+      const r2 = await runHook(hook, repo, { CI_LINT_URL: url, CI_LINT_CACHE_TTL: '0' })
+      assert.equal(r2.status, 0, r2.stderr)
+      assert.match(r2.stdout, /STUB_LINT_V2/)
+      assert.equal(readFileSync(cacheScript, 'utf8'), stubScript('V2'))
+      assert.equal(existsSync(cacheEtag), false, 'stale ci-lint.etag must be removed after 200 without ETag')
+      assert.deepEqual(readdirSync(cacheDir), ['ci-lint.js'])
+
+      mode = 'v3-if-no-stale-etag'
+      const r3 = await runHook(hook, repo, { CI_LINT_URL: url, CI_LINT_CACHE_TTL: '0' })
+      assert.equal(r3.status, 0, r3.stderr)
+      assert.match(r3.stdout, /STUB_LINT_V3/)
+      assert.equal(requests[2], null, 'expected no If-None-Match header after stale ETag was cleared')
+      assert.equal(readFileSync(cacheScript, 'utf8'), stubScript('V3'))
+      assert.equal(readFileSync(cacheEtag, 'utf8').trim(), '"etag-v3"')
+    })
+  } finally {
+    rmSync(repo, { recursive: true, force: true })
+  }
+})
+
+test('CI_LINT_REFRESH=1 skips If-None-Match and refreshes even within fresh TTL', async () => {
+  const { repo, hook, cacheDir } = makeRepoWithHook()
+  const requests = []
+
+  try {
+    await withServer((req, res) => {
+      const inm = req.headers['if-none-match'] ?? null
+      requests.push(inm)
+      if (requests.length === 1) {
+        res.writeHead(200, { 'Content-Type': 'text/javascript', ETag: '"etag-v1"' })
+        res.end(stubScript('V1'))
+        return
+      }
+      if (inm === '"etag-v1"') {
+        res.writeHead(304, { ETag: '"etag-v1"' })
+        res.end()
+        return
+      }
+      res.writeHead(200, { 'Content-Type': 'text/javascript', ETag: '"etag-v2"' })
+      res.end(stubScript('V2'))
+    }, async ({ url }) => {
+      const cacheScript = join(cacheDir, 'ci-lint.js')
+      const cacheEtag = join(cacheDir, 'ci-lint.etag')
+
+      const r1 = await runHook(hook, repo, { CI_LINT_URL: url })
+      assert.equal(r1.status, 0, r1.stderr)
+      assert.equal(readFileSync(cacheScript, 'utf8'), stubScript('V1'))
+      assert.equal(readFileSync(cacheEtag, 'utf8').trim(), '"etag-v1"')
+
+      const r2 = await runHook(hook, repo, {
+        CI_LINT_URL: url,
+        CI_LINT_CACHE_TTL: '86400',
+        CI_LINT_REFRESH: '1',
+      })
+      assert.equal(r2.status, 0, r2.stderr)
+      assert.match(r2.stdout, /STUB_LINT_V2/)
+      assert.equal(requests.length, 2)
+      assert.equal(requests[1], null, 'expected CI_LINT_REFRESH=1 to omit If-None-Match')
+      assert.equal(readFileSync(cacheScript, 'utf8'), stubScript('V2'))
+      assert.equal(readFileSync(cacheEtag, 'utf8').trim(), '"etag-v2"')
+    })
+  } finally {
+    rmSync(repo, { recursive: true, force: true })
+  }
+})
+
+test('invalid JS HTML 200 response preserves cache and ETag, and fails fast without cache', async () => {
+  const { repo, hook, cacheDir } = makeRepoWithHook()
+  const { repo: emptyRepo, hook: emptyHook, cacheDir: emptyCacheDir } = makeRepoWithHook()
+
+  try {
+    mkdirSync(cacheDir, { recursive: true })
+    const cacheScript = join(cacheDir, 'ci-lint.js')
+    const cacheEtag = join(cacheDir, 'ci-lint.etag')
+    writeFileSync(cacheScript, stubScript('V1'))
+    writeFileSync(cacheEtag, '"etag-v1"\n')
+
+    await withServer((_req, res) => {
+      res.writeHead(200, { 'Content-Type': 'text/html', ETag: '"etag-bad"' })
+      res.end('<!DOCTYPE html><html><body>portal</body></html>\n')
+    }, async ({ url }) => {
+      const cached = await runHook(hook, repo, {
+        CI_LINT_URL: url,
+        CI_LINT_CACHE_TTL: '86400',
+        CI_LINT_REFRESH: '1',
+      })
+      assert.equal(cached.status, 0, cached.stderr)
+      assert.match(cached.stderr, /falling back to cached copy/)
+      assert.match(cached.stdout, /STUB_LINT_V1/)
+      assert.equal(readFileSync(cacheScript, 'utf8'), stubScript('V1'))
+      assert.equal(readFileSync(cacheEtag, 'utf8').trim(), '"etag-v1"')
+      assert.deepEqual(readdirSync(cacheDir).sort(), ['ci-lint.etag', 'ci-lint.js'])
+
+      const uncached = await runHook(emptyHook, emptyRepo, { CI_LINT_URL: url })
+      assert.notEqual(uncached.status, 0, 'expected non-zero exit for invalid HTML with no cache')
+      assert.match(uncached.stderr, /no cached copy exists/)
+      assert.deepEqual(existsSync(emptyCacheDir) ? readdirSync(emptyCacheDir) : [], [])
+    })
+  } finally {
+    rmSync(repo, { recursive: true, force: true })
+    rmSync(emptyRepo, { recursive: true, force: true })
+  }
+})

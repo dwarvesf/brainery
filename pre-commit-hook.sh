@@ -109,6 +109,7 @@ install_hook() {
 set -e
 
 SCRIPT_URL="${CI_LINT_URL:-https://memo.d.foundation/tools/ci-lint.js}"
+SCRIPT_PATH_NO_QUERY="${SCRIPT_URL%%\?*}"
 CACHE_TTL="${CI_LINT_CACHE_TTL:-86400}"
 FETCH_TIMEOUT="${CI_LINT_TIMEOUT:-10}"
 CONNECT_TIMEOUT=5
@@ -135,6 +136,16 @@ extract_etag() {
     awk '{line=$0; sub(/\r$/,"",line)} tolower(line) ~ /^etag:/ {sub(/^[^:]*:[[:space:]]*/,"",line); val=line} END {if (val != "") print val}' "$1"
 }
 
+validate_script() {
+    if [ ! -s "$1" ]; then
+        return 1
+    fi
+    if [[ "$SCRIPT_PATH_NO_QUERY" != *.ts ]] && command -v node >/dev/null 2>&1; then
+        node --check "$1" >/dev/null 2>&1 || return 1
+    fi
+    return 0
+}
+
 echo "Running pre-commit hook for vault..."
 
 NEED_FETCH=1
@@ -157,12 +168,12 @@ if [ "$NEED_FETCH" -eq 1 ]; then
     }
     trap cleanup EXIT
 
-    TMP_SCRIPT="$(mktemp "${CACHE_DIR}/ci-lint.tmp.XXXXXX")"
-    TMP_HEADERS="$(mktemp "${CACHE_DIR}/ci-lint.hdr.XXXXXX")"
+    TMP_SCRIPT="$(mktemp "${CACHE_DIR}/ci-lint_tmp_XXXXXX")"
+    TMP_HEADERS="$(mktemp "${CACHE_DIR}/ci-lint_hdr_XXXXXX")"
 
     if command -v curl >/dev/null 2>&1; then
         CURL_ARGS=(-fsSL --connect-timeout "$CONNECT_TIMEOUT" --max-time "$FETCH_TIMEOUT" -D "$TMP_HEADERS" -o "$TMP_SCRIPT" -w '%{http_code}')
-        if [ -s "$CACHE_SCRIPT" ] && [ -s "$CACHE_ETAG" ]; then
+        if [ "${CI_LINT_REFRESH:-0}" != "1" ] && [ -s "$CACHE_SCRIPT" ] && [ -s "$CACHE_ETAG" ]; then
             CACHED_ETAG="$(tr -d '\r\n' < "$CACHE_ETAG")"
             if [ -n "$CACHED_ETAG" ]; then
                 CURL_ARGS+=(-H "If-None-Match: ${CACHED_ETAG}")
@@ -180,9 +191,11 @@ if [ "$NEED_FETCH" -eq 1 ]; then
                 TMP_HEADERS=""
             fi
             echo "Cached ci-lint.js is up to date (304 Not Modified)"
-        elif [ "$CURL_RC" -eq 0 ] && [ "$HTTP_CODE" = "200" ] && [ -s "$TMP_SCRIPT" ]; then
+        elif [ "$CURL_RC" -eq 0 ] && [ "$HTTP_CODE" = "200" ] && validate_script "$TMP_SCRIPT"; then
+            rm -f "$CACHE_ETAG"
             mv -f "$TMP_SCRIPT" "$CACHE_SCRIPT"
             TMP_SCRIPT=""
+            touch "$CACHE_SCRIPT"
             NEW_ETAG="$(extract_etag "$TMP_HEADERS")"
             if [ -n "$NEW_ETAG" ]; then
                 printf '%s\n' "$NEW_ETAG" > "$TMP_HEADERS"
@@ -192,19 +205,21 @@ if [ "$NEED_FETCH" -eq 1 ]; then
         elif [ -s "$CACHE_SCRIPT" ]; then
             echo "Warning: Failed to refresh ci-lint.js (curl exit ${CURL_RC}, HTTP ${HTTP_CODE:-none}); falling back to cached copy" >&2
         else
-            echo "Error: Failed to fetch script from ${SCRIPT_URL} (curl exit ${CURL_RC}, HTTP ${HTTP_CODE:-none}) and no cached copy exists" >&2
+            echo "Error: Failed to fetch valid script from ${SCRIPT_URL} (curl exit ${CURL_RC}, HTTP ${HTTP_CODE:-none}) and no cached copy exists" >&2
             exit 1
         fi
     elif command -v wget >/dev/null 2>&1; then
         WGET_RC=0
         wget -q --timeout="$FETCH_TIMEOUT" --tries=1 "$SCRIPT_URL" -O "$TMP_SCRIPT" || WGET_RC=$?
-        if [ "$WGET_RC" -eq 0 ] && [ -s "$TMP_SCRIPT" ]; then
+        if [ "$WGET_RC" -eq 0 ] && validate_script "$TMP_SCRIPT"; then
+            rm -f "$CACHE_ETAG"
             mv -f "$TMP_SCRIPT" "$CACHE_SCRIPT"
             TMP_SCRIPT=""
+            touch "$CACHE_SCRIPT"
         elif [ -s "$CACHE_SCRIPT" ]; then
             echo "Warning: Failed to refresh ci-lint.js (wget exit ${WGET_RC}); falling back to cached copy" >&2
         else
-            echo "Error: Failed to fetch script from ${SCRIPT_URL} (wget exit ${WGET_RC}) and no cached copy exists" >&2
+            echo "Error: Failed to fetch valid script from ${SCRIPT_URL} (wget exit ${WGET_RC}) and no cached copy exists" >&2
             exit 1
         fi
     elif [ -s "$CACHE_SCRIPT" ]; then
@@ -222,7 +237,6 @@ if [ ! -s "$CACHE_SCRIPT" ]; then
 fi
 
 # Execute the script with Node.js if it's a TypeScript/JavaScript file
-SCRIPT_PATH_NO_QUERY="${SCRIPT_URL%%\?*}"
 if [[ "$SCRIPT_PATH_NO_QUERY" == *.ts ]] || [[ "$SCRIPT_PATH_NO_QUERY" == *.js ]] || [[ "$CACHE_SCRIPT" == *.js ]]; then
     # Check if we're in a Node.js project directory
     if [ -f "package.json" ] || [ -f "tsconfig.json" ]; then
