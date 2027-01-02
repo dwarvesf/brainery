@@ -104,50 +104,149 @@ install_hook() {
 #!/bin/bash
 
 # Auto-generated git hook for vault
-# This hook fetches and executes a script from: https://memo.d.foundation/tools/ci-lint.js
+# This hook fetches (with caching and timeout/offline fallback) and executes ci-lint.js
 
 set -e
 
-echo "Running pre-commit hook for vault..."
-echo "Fetching script from: https://memo.d.foundation/tools/ci-lint.js"
-
-# Create temporary file for the script
-TEMP_SCRIPT=$(mktemp)
-trap 'rm -f "$TEMP_SCRIPT"' EXIT
-
-# Fetch the script using curl (fallback to wget if curl not available)
-if command -v curl >/dev/null 2>&1; then
-    if ! curl -sSL "https://memo.d.foundation/tools/ci-lint.js" -o "$TEMP_SCRIPT"; then
-        echo "Error: Failed to fetch script using curl"
-        exit 1
-    fi
-elif command -v wget >/dev/null 2>&1; then
-    if ! wget -q "https://memo.d.foundation/tools/ci-lint.js" -O "$TEMP_SCRIPT"; then
-        echo "Error: Failed to fetch script using wget"
-        exit 1
-    fi
-else
-    echo "Error: Neither curl nor wget is available"
-    exit 1
+SCRIPT_URL="${CI_LINT_URL:-https://memo.d.foundation/tools/ci-lint.js}"
+SCRIPT_PATH_NO_QUERY="${SCRIPT_URL%%\?*}"
+CACHE_TTL="${CI_LINT_CACHE_TTL:-86400}"
+FETCH_TIMEOUT="${CI_LINT_TIMEOUT:-10}"
+CONNECT_TIMEOUT=5
+if [ "$FETCH_TIMEOUT" -lt "$CONNECT_TIMEOUT" ] 2>/dev/null; then
+    CONNECT_TIMEOUT="$FETCH_TIMEOUT"
 fi
 
-# Check if the script was downloaded successfully
-if [ ! -s "$TEMP_SCRIPT" ]; then
-    echo "Error: Downloaded script is empty"
+if [ -n "${CI_LINT_CACHE_DIR:-}" ]; then
+    CACHE_DIR="$CI_LINT_CACHE_DIR"
+else
+    COMMON_GIT_DIR="$(git rev-parse --git-common-dir 2>/dev/null || echo ".git")"
+    CACHE_DIR="${COMMON_GIT_DIR}/hooks/.cache"
+fi
+CACHE_SCRIPT="${CACHE_DIR}/ci-lint.js"
+CACHE_ETAG="${CACHE_DIR}/ci-lint.etag"
+
+mkdir -p "$CACHE_DIR"
+
+file_mtime() {
+    stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null || echo 0
+}
+
+extract_etag() {
+    awk '{line=$0; sub(/\r$/,"",line)} tolower(line) ~ /^etag:/ {sub(/^[^:]*:[[:space:]]*/,"",line); val=line} END {if (val != "") print val}' "$1"
+}
+
+validate_script() {
+    if [ ! -s "$1" ]; then
+        return 1
+    fi
+    if [[ "$SCRIPT_PATH_NO_QUERY" != *.ts ]] && command -v node >/dev/null 2>&1; then
+        node --check "$1" >/dev/null 2>&1 || return 1
+    fi
+    return 0
+}
+
+echo "Running pre-commit hook for vault..."
+
+NEED_FETCH=1
+if [ -s "$CACHE_SCRIPT" ] && [ "${CI_LINT_REFRESH:-0}" != "1" ]; then
+    NOW_EPOCH="$(date +%s)"
+    CACHE_MTIME="$(file_mtime "$CACHE_SCRIPT")"
+    AGE=$((NOW_EPOCH - CACHE_MTIME))
+    if [ "$AGE" -ge 0 ] && [ "$AGE" -lt "$CACHE_TTL" ]; then
+        NEED_FETCH=0
+        echo "Using cached ci-lint.js from: ${CACHE_SCRIPT}"
+    fi
+fi
+
+if [ "$NEED_FETCH" -eq 1 ]; then
+    echo "Fetching script from: ${SCRIPT_URL}"
+    TMP_SCRIPT=""
+    TMP_HEADERS=""
+    cleanup() {
+        rm -f "${TMP_SCRIPT:-}" "${TMP_HEADERS:-}"
+    }
+    trap cleanup EXIT
+
+    TMP_SCRIPT="$(mktemp "${CACHE_DIR}/ci-lint_tmp_XXXXXX")"
+    TMP_HEADERS="$(mktemp "${CACHE_DIR}/ci-lint_hdr_XXXXXX")"
+
+    if command -v curl >/dev/null 2>&1; then
+        CURL_ARGS=(-fsSL --connect-timeout "$CONNECT_TIMEOUT" --max-time "$FETCH_TIMEOUT" -D "$TMP_HEADERS" -o "$TMP_SCRIPT" -w '%{http_code}')
+        if [ "${CI_LINT_REFRESH:-0}" != "1" ] && [ -s "$CACHE_SCRIPT" ] && [ -s "$CACHE_ETAG" ]; then
+            CACHED_ETAG="$(tr -d '\r\n' < "$CACHE_ETAG")"
+            if [ -n "$CACHED_ETAG" ]; then
+                CURL_ARGS+=(-H "If-None-Match: ${CACHED_ETAG}")
+            fi
+        fi
+        CURL_RC=0
+        HTTP_CODE="$(curl "${CURL_ARGS[@]}" "$SCRIPT_URL")" || CURL_RC=$?
+
+        if [ "$CURL_RC" -eq 0 ] && [ "$HTTP_CODE" = "304" ] && [ -s "$CACHE_SCRIPT" ]; then
+            touch "$CACHE_SCRIPT"
+            NEW_ETAG="$(extract_etag "$TMP_HEADERS")"
+            if [ -n "$NEW_ETAG" ]; then
+                printf '%s\n' "$NEW_ETAG" > "$TMP_HEADERS"
+                mv -f "$TMP_HEADERS" "$CACHE_ETAG"
+                TMP_HEADERS=""
+            fi
+            echo "Cached ci-lint.js is up to date (304 Not Modified)"
+        elif [ "$CURL_RC" -eq 0 ] && [ "$HTTP_CODE" = "200" ] && validate_script "$TMP_SCRIPT"; then
+            rm -f "$CACHE_ETAG"
+            mv -f "$TMP_SCRIPT" "$CACHE_SCRIPT"
+            TMP_SCRIPT=""
+            touch "$CACHE_SCRIPT"
+            NEW_ETAG="$(extract_etag "$TMP_HEADERS")"
+            if [ -n "$NEW_ETAG" ]; then
+                printf '%s\n' "$NEW_ETAG" > "$TMP_HEADERS"
+                mv -f "$TMP_HEADERS" "$CACHE_ETAG"
+                TMP_HEADERS=""
+            fi
+        elif [ -s "$CACHE_SCRIPT" ]; then
+            echo "Warning: Failed to refresh ci-lint.js (curl exit ${CURL_RC}, HTTP ${HTTP_CODE:-none}); falling back to cached copy" >&2
+        else
+            echo "Error: Failed to fetch valid script from ${SCRIPT_URL} (curl exit ${CURL_RC}, HTTP ${HTTP_CODE:-none}) and no cached copy exists" >&2
+            exit 1
+        fi
+    elif command -v wget >/dev/null 2>&1; then
+        WGET_RC=0
+        wget -q --timeout="$FETCH_TIMEOUT" --tries=1 "$SCRIPT_URL" -O "$TMP_SCRIPT" || WGET_RC=$?
+        if [ "$WGET_RC" -eq 0 ] && validate_script "$TMP_SCRIPT"; then
+            rm -f "$CACHE_ETAG"
+            mv -f "$TMP_SCRIPT" "$CACHE_SCRIPT"
+            TMP_SCRIPT=""
+            touch "$CACHE_SCRIPT"
+        elif [ -s "$CACHE_SCRIPT" ]; then
+            echo "Warning: Failed to refresh ci-lint.js (wget exit ${WGET_RC}); falling back to cached copy" >&2
+        else
+            echo "Error: Failed to fetch valid script from ${SCRIPT_URL} (wget exit ${WGET_RC}) and no cached copy exists" >&2
+            exit 1
+        fi
+    elif [ -s "$CACHE_SCRIPT" ]; then
+        echo "Warning: Neither curl nor wget is available; falling back to cached copy" >&2
+    else
+        echo "Error: Neither curl nor wget is available and no cached copy exists" >&2
+        exit 1
+    fi
+fi
+
+# Check if the cached script exists and is non-empty
+if [ ! -s "$CACHE_SCRIPT" ]; then
+    echo "Error: Cached script is empty or missing" >&2
     exit 1
 fi
 
 # Execute the script with Node.js if it's a TypeScript/JavaScript file
-if [[ "https://memo.d.foundation/tools/ci-lint.js" == *.ts ]] || [[ "https://memo.d.foundation/tools/ci-lint.js" == *.js ]]; then
+if [[ "$SCRIPT_PATH_NO_QUERY" == *.ts ]] || [[ "$SCRIPT_PATH_NO_QUERY" == *.js ]] || [[ "$CACHE_SCRIPT" == *.js ]]; then
     # Check if we're in a Node.js project directory
     if [ -f "package.json" ] || [ -f "tsconfig.json" ]; then
         # Try to use tsx for TypeScript files, fallback to node
-        if [[ "https://memo.d.foundation/tools/ci-lint.js" == *.ts ]] && command -v tsx >/dev/null 2>&1; then
+        if [[ "$SCRIPT_PATH_NO_QUERY" == *.ts ]] && command -v tsx >/dev/null 2>&1; then
             echo "Executing TypeScript script with tsx..."
-            tsx "$TEMP_SCRIPT"
+            tsx "$CACHE_SCRIPT"
         elif command -v node >/dev/null 2>&1; then
             echo "Executing script with node..."
-            node "$TEMP_SCRIPT"
+            node "$CACHE_SCRIPT"
         else
             echo "Error: Node.js not found"
             exit 1
@@ -155,7 +254,7 @@ if [[ "https://memo.d.foundation/tools/ci-lint.js" == *.ts ]] || [[ "https://mem
     else
         echo "Warning: Not in a Node.js project directory, but trying to execute anyway..."
         if command -v node >/dev/null 2>&1; then
-            node "$TEMP_SCRIPT"
+            node "$CACHE_SCRIPT"
         else
             echo "Error: Node.js not found"
             exit 1
@@ -163,8 +262,8 @@ if [[ "https://memo.d.foundation/tools/ci-lint.js" == *.ts ]] || [[ "https://mem
     fi
 else
     # For other script types, make executable and run directly
-    chmod +x "$TEMP_SCRIPT"
-    "$TEMP_SCRIPT"
+    chmod +x "$CACHE_SCRIPT"
+    "$CACHE_SCRIPT"
 fi
 
 # Warn-only post check (handbook/memo/post-rubric.md, part A). Never blocks the commit.
