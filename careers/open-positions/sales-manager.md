@@ -1,5 +1,5 @@
 ---
-title: Sales manager
+title: Sales manager, tech consulting
 description: Lead sales execution for a research-first consulting firm. Convert qualified opportunities into signed contracts, manage client relationships through the sales process, and optimize deal-making workflows.
 date: 2027-01-02
 authors:

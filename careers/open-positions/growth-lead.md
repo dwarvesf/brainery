@@ -1,5 +1,5 @@
 ---
-title: Growth lead
+title: Growth and marketing lead
 short_title: 📈 Growth lead
 description: Lead growth initiatives for a research-first technology company. Build brand credibility through thought leadership, community engagement, and strategic content that showcases our technical expertise and innovations.
 date: 2027-01-02
@@ -18,7 +18,7 @@ type: company
 topic: company
 ---
 
-## We are hiring a growth lead
+## We are hiring a growth and marketing lead
 
 Drive growth for a research-first technology company that builds brand through knowledge sharing, community engagement, and thought leadership in emerging technologies.
 

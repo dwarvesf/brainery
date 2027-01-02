@@ -1,6 +1,6 @@
 ---
 draft: true
-title: Platform engineer
+title: Platform engineer, AI and data
 description: Build and maintain infrastructure for AI, blockchain, and agent systems. Design data pipelines, manage cloud platforms, and ensure reliability of complex distributed systems for cutting-edge technology projects.
 date: 2025-05-30
 authors:
