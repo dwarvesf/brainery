@@ -52,7 +52,7 @@ Working alongside CIMB's team and our partner Netizen, we delivered the technica
 
 Our work centered on creating robust backend systems that could reliably connect CIMB's new platform with their existing infrastructure:
 
-- **Java Spring Boot**: We used this framework for building the core backend services
+- **Java spring boot**: We used this framework for building the core backend services
 - **MySQL**: For database management and data storage
 - **API Gateway**: We built a custom gateway to manage communication between different systems
 - **Legacy integration**: Developed connectors to work with CIMB's existing databases and APIs

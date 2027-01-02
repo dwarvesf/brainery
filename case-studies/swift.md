@@ -1,5 +1,5 @@
 ---
-title: "Swift: Building a micro frontend design system for e-commerce"
+title: "Swift: building a micro frontend design system for e-commerce"
 short_title: Swift
 client: Swift
 industry: "E-commerce micro frontend system"

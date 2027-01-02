@@ -33,7 +33,7 @@ After nailing your MVP, these pain points probably sound familiar:
 
 These ops struggles pull you away from building the next big thing. We get it, and we’ve got you covered.
 
-## Our solution: Platform ops that vibe with you
+## Our solution: platform ops that vibe with you
 
 Our **platform ops retainer** is built for vibe coders. We handle the techy stuff, so you can keep creating:
 
@@ -49,7 +49,7 @@ We’re not corporate suits. We match your fast, creative energy and amplify you
 
 AI agents are coming, and by 2026, companies will lean on autonomous workflows to win. If your platform isn’t scalable, secure, and optimized, you’ll be stuck fixing instead of building. Our service ensures your MVP evolves into a future-proof beast, keeping your creative spark alive.
 
-## What you get: More vibe, less stress
+## What you get: more vibe, less stress
 
 Partner with us and unlock:
 

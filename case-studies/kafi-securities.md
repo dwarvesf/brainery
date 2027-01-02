@@ -101,7 +101,7 @@ Our approach to supporting the platform modernization centered on **systematic t
 
 ![](assets/kafi-app.webp)
 
-### Phase 1: Comprehensive system audit
+### Phase 1: comprehensive system audit
 
 We began with an intensive audit to understand the full scope of their technology landscape:
 
@@ -110,7 +110,7 @@ We began with an intensive audit to understand the full scope of their technolog
 - **Infrastructure assessment**: Documented deployment processes, server configurations, and scaling mechanisms
 - **Workflow documentation**: Mapped existing development and operational procedures
 
-### Phase 2: Gradual transition and knowledge transfer
+### Phase 2: gradual transition and knowledge transfer
 
 With a clear understanding of the system, we implemented a carefully orchestrated transition:
 
@@ -121,7 +121,7 @@ With a clear understanding of the system, we implemented a carefully orchestrate
 
 > **Key Innovation**: We developed a **"shadow development" approach** where our team would first observe, then assist, and finally support development efforts for each system component. This ensured zero disruption while building confidence on both sides.
 
-### Phase 3: Modernization and extension
+### Phase 3: modernization and extension
 
 Once established as supporting the development team, we began systematic improvements:
 

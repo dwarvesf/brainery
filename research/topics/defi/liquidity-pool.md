@@ -10,11 +10,11 @@ type: research
 topic: digital-assets
 ---
 
-## 1. What is a Liquidity Pool?
+## 1. What is a Liquidity pool?
 
 Basically, a liquidity pool is a pool of tokens that are locked in a smart contract. Liquidity refers to the ease with which a token can be swapped with another. Anybody can provide liquidity into this single giant pool and earn a share of the trading fees based on their stake in it.
 
-## 2. How do Liquidity Pools work?
+## 2. How do Liquidity pools work?
 
 Liquidity pools form the backbone of DEX by applying the automated market maker (AMM) system. Here’s the main formula that mathematically determines what the market price of the token in the pool should be:
 
@@ -54,7 +54,7 @@ In reality, the pool will be much deeper and bigger as there will be hundreds an
 
 Suppose we use a pool that has 100 ETH and 10,000 DAI and someone wants to buy 1 ETH from this pool, how much would it cost? Plugging in the same equation would give you $101, a 1% price slippage.
 
-## 3. How to provide Liquidity into a Pool?
+## 3. How to provide Liquidity into a pool?
 
 Anyone can provide liquidity and become a Liquidity Provider (LP). When supplying a pair of tokens into the pool, the ratio price of both tokens must be 50-50. So if you want to provide $5,000 of ETH-DAI pair, you will need $2,500 DAI and $2,500 worth of ETH.
 
@@ -66,7 +66,7 @@ However, you may not get back the exact amount of tokens you deposited initially
 
 In a bull market, more people would want ETH as prices are rising. Hence the supply of ETH in the pool would drop while DAI would increase since more people are exchanging their dollars for ETH. When you withdraw out your LP, you would end up with less ETH than you started out with and more DAI. The reverse holds true in a bear market.
 
-## 4. What is Impermanent Loss?
+## 4. What is impermanent loss?
 
 Impermanent loss refers to the situation where you could have made more if you have done nothing and hold on for dear life rather than providing LP.
 
