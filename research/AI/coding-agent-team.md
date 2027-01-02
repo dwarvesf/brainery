@@ -1,6 +1,6 @@
 ---
 draft: false
-title: The coding agent team
+title: The Coding Agent Team
 date: 2025-08-07
 description: "I've been experimenting with making AI assistants work not as a single tool, but as a specialized team. It seems to work surprisingly well."
 authors:
@@ -22,17 +22,17 @@ My own attempts felt like this. Using a single AI was like having a distractible
 
 It finally clicked for me that you can’t expect one person to do the work of an entire engineering department. You have to build a team. That sparked a thought: what if AI was organized as a group of specialists? One agent could handle research, another could focus on planning, and another on testing. It reflects how we approach building software, and it seemed like a promising direction to take.
 
-## The five-phase flow
+## The Five-phase flow
 
 This led me to design a workflow with five distinct agent roles, organized into a five-phase process. The key idea is that the agents don't all talk to each other at once. That would be chaos. Instead, they work sequentially, each producing documentation that becomes the input for the next. The system is managed by a master orchestrator that handles the handoffs, much like a project manager ensuring each person has what they need to start their work.
 
 It looks something like this:
 
-1. **Analyze & research:** A Researcher agent digs into the problem space.
+1. **Analyze & Research:** A Researcher agent digs into the problem space.
 2. **Planning:** A Project Manager agent creates architectural plans and specifications.
-3. **Test Case design:** A Test Case Designer defines how we'll know if the solution works, before a line of code is written.
+3. **Test Case Design:** A Test Case Designer defines how we'll know if the solution works, before a line of code is written.
 4. **Implementation:** A Feature Implementer writes the code to pass those tests.
-5. **Quality assurance:** A QA Engineer validates the whole thing against the original requirements.
+5. **Quality Assurance:** A QA Engineer validates the whole thing against the original requirements.
 
 Before any of this happens, though, there's a critical pre-phase. The master orchestrator has a detailed conversation with the user to clarify the requirements. This isn't just about getting a yes or no; it's an exploration that often uncovers hidden assumptions. The goal is to turn a vague request into a concrete, documented plan.
 
@@ -66,7 +66,7 @@ Finally, the **QA Engineer** validated the whole implementation. It checked not 
 
 The result was a production-ready analytics system, complete with tests and documentation that explained not just what was built, but why.
 
-## What i learned
+## What I learned
 
 The difference was noticeable. I saw fewer post-deployment bugs, especially for complex features. The documentation became radically better because every decision was captured as it was made. And onboarding new engineers became easier because they could read the session logs and understand the thinking behind a feature. The "works on my machine" problem for complex setups virtually disappeared.
 

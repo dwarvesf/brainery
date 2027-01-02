@@ -36,7 +36,7 @@ Working with us provides real-world experience where you will:
 
 During your six months with us, you'll collaborate with our Dwarves on these key areas:
 
-### Part 1: catch up with the state of the art
+### Part 1: Catch up with the state of the art
 
 Learn modern software engineering practices from foundational principles to cutting-edge tech stacks.
 
@@ -73,7 +73,7 @@ Learn modern software engineering practices from foundational principles to cutt
 - Work with design systems
 - Follow platform-specific design guidelines
 
-### Part 2: be a team player
+### Part 2: Be a team player
 
 Learn to collaborate effectively with different stakeholders.
 
@@ -85,7 +85,7 @@ Learn to collaborate effectively with different stakeholders.
 - Develop professional work habits
 - Follow the software engineering code of ethics
 
-### Part 3: factors of quality software
+### Part 3: Factors of quality software
 
 Learn to measure and improve the quality of your deliverables.
 
@@ -96,7 +96,7 @@ Learn to measure and improve the quality of your deliverables.
 - Manage risks and avoid common pitfalls
 - Master the art of software delivery
 
-### Part 4: software industry movements
+### Part 4: Software industry movements
 
 Stay current with industry trends by understanding past developments and participating in future directions.
 
@@ -121,7 +121,7 @@ Stay current with industry trends by understanding past developments and partici
 
 - Overview of startups, business models, enterprises, and fundraising
 
-### Part 5: exploring your strength
+### Part 5: Exploring your strength
 
 Identify your strengths to build a sustainable career in tech. This is essential for working with the Dwarves - a group of innovation advocates and high-potential professionals.
 
@@ -134,20 +134,20 @@ Identify your strengths to build a sustainable career in tech. This is essential
 
 Here's what you'll experience during your six months:
 
-### Your first month: warming up
+### Your first month: Warming up
 
 - Pre-assessment & performance calibration
 - **Group training**: Catch up with our tech stack, workflow, and practices through bi-weekly sessions led by seniors
 - **Pairing**: Team up with an assigned peer and practice what you've learned by working on their project
 - First checkpoint review session
 
-### Next three months: performing
+### Next three months: Performing
 
 - **On your own feet**: Join one of our product teams as an official member to learn teamwork in action
 - **Mentoring sessions**: Participate in bi-weekly one-on-one mentoring to process feedback and improve together
 - Second review session
 
-### The following months: exploring
+### The following months: Exploring
 
 Experience the various ways we help our engineers grow to the next level:
 

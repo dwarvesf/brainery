@@ -572,7 +572,7 @@ graph TB
 
 - **Layer 1 (Hardware)**: KVM-based virtualization with CPU-level isolation (Intel VT-x/AMD-V)
 - **Layer 2 (Hypervisor)**: Firecracker VMM with minimal attack surface (~50,000 vs 1.4M lines)
-- **Layer 3 (guest OS)**: Separate Linux instances with isolated filesystems per microVM
+- **Layer 3 (Guest OS)**: Separate Linux instances with isolated filesystems per microVM
 - **Layer 4 (Application)**: Environment daemon access control and process isolation
 
 #### **Firecracker microVM isolation**
