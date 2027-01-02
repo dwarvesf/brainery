@@ -209,7 +209,7 @@ The slower one is the checklist we ended up with. Every line is a request you ca
 - [ ] 4xx and 5xx responses reference one consistent typed error schema
 - [ ] A `/developers` page states the auth reality plainly (no faked sandbox)
 
-Grab the [one-page cheat sheet](assets/agent-ready-website-cheatsheet.html) if you want a printable version to tick off by hand.
+Grab the [one-page cheat sheet](https://github.com/dwarvesf/brainery/blob/main/reports/experiment/assets/agent-ready-website-cheatsheet.html) if you want a printable version to tick off by hand.
 
 ## The tool we kept
 

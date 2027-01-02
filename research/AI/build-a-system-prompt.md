@@ -15,6 +15,7 @@ secondary_topics:
   - ai-agents
 fit: 3
 ---
+
 ## Introduction
 
 System prompts are the hidden architects of AI interactions. They silently guide AI assistants like Claude to produce consistent, useful responses tailored to specific use cases. But crafting an effective system prompt is both art and science - especially for complex technical scenarios.
@@ -23,7 +24,7 @@ In this article, I'll walk through a real process of developing a system prompt 
 
 To access multiple databases, we needed an MCP server to provide tools that will be using `duckdb` to connect databases. This setup allowed us to merge tables from different databases and perform complex queries.
 
-![struggle-exploring](assets/build-a-system-prompt-0.png)
+![struggle-exploring](https://memo.d.foundation/content/research/AI/assets/build-a-system-prompt-0.png)
 
 ## Understanding the use case: multi-database analysis
 
@@ -41,7 +42,7 @@ We started with a simple question: "How many ICY token are transferred in this w
 
 In the beginning, Claude struggled to find the right information. The initial attempts resulted in errors and confusion, Claude will attempt to use different queries and approaches, or in worst cases, it would need more guidance on how to access and query the databases effectively.
 
-![struggle-exploring](assets/build-a-system-prompt-1.png)
+![struggle-exploring](https://memo.d.foundation/content/research/AI/assets/build-a-system-prompt-1.png)
 
 ### Testing basic database interactions
 
@@ -66,9 +67,9 @@ This revealed dozens of tables across different databases. We discovered that si
 So it then examined specific table structures:
 
 ```sql
-SELECT column_name, data_type 
-FROM information_schema.columns 
-WHERE table_schema = 'public' AND table_name = 'tokens' 
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_schema = 'public' AND table_name = 'tokens'
 ORDER BY ordinal_position;
 ```
 
@@ -88,7 +89,7 @@ This error revealed that Claude needed to use fully qualified table names when a
 So we asked Claude to move from exploration to practical application by testing a real-world query:
 
 ```sql
-SELECT gct.*, t.symbol, t.name 
+SELECT gct.*, t.symbol, t.name
 FROM central_db.public.guild_config_community_tokens gct
 JOIN pay_db.public.tokens t ON gct.mochi_token_id = t.id
 WHERE t.symbol = 'ICY';
@@ -145,7 +146,7 @@ After achieving correct results through iterative exploration, I asked Claude to
 
 This request initiated the crystallization of practical experience into formal instruction. Starting with the database discovery techniques that had worked in practice, Claude developed a comprehensive framework that covered the sequence of queries that successfully identified available databases and their contents, techniques for preventing the catalog errors encountered during our session, templates for the successful joins across different databases, and structured methods for organizing complex multi-database results.
 
-![generate-system-prompt](assets/build-a-system-prompt-2.gif)
+![generate-system-prompt](https://memo.d.foundation/content/research/AI/assets/build-a-system-prompt-2.gif)
 
 The resulting system prompt wasn't theoretical - it was anchored in the actual steps that had successfully answered complex queries spanning multiple data sources. Each component was directly informed by our experience working through real database challenges.
 
@@ -155,7 +156,7 @@ By asking for this formalization, I effectively transformed a single successful 
 
 After creating our system prompt, we tested it with a practical query: "Which guild using vault?", Claude followed our exploration protocol to discover relationships between guilds and vaults, then provided comprehensive information about the guild, its vault configuration, and transaction patterns.
 
-![test-system-prompt](assets/build-a-system-prompt-3.gif)
+![test-system-prompt](https://memo.d.foundation/content/research/AI/assets/build-a-system-prompt-3.gif)
 
 ## Key takeaways for effective system prompts
 

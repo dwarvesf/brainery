@@ -81,7 +81,7 @@ The rest of the ecosystem moved to meet the moment. Livebook runs full Python ce
 
 The adoption data draws a clear picture. Figure 1 shows the fifteen largest Elixir-language repositories by stars, from the GitHub topic index on 2026-08-15.
 
-![Horizontal bar chart of GitHub stars for leading Elixir-language repositories, August 2026](assets/fig1-ecosystem-stars.png)
+![Horizontal bar chart of GitHub stars for leading Elixir-language repositories, August 2026](https://memo.d.foundation/content/updates/forward/Market%20report/assets/fig1-ecosystem-stars.png)
 
 **Fig. 1.** Leading Elixir-language repositories by GitHub stars, August 2026. The web, realtime, and analytics core dominates the head; the breadth below is the long tail. Data from GitHub topic search, 2026-08-15.
 

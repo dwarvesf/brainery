@@ -16,9 +16,7 @@ topic: knowledge-work
 fit: 2
 ---
 
-*Leverage the platforms LLMs love so your memos get quoted and drive AI-first discovery.*
-
-![](assets/seeding-content-for-ai.png)
+_Leverage the platforms LLMs love so your memos get quoted and drive AI-first discovery._
 
 ## Why "seeding" matters in GEO
 
@@ -38,11 +36,11 @@ Reddit is a goldmine for LLMs. Perplexity, ChatGPT, and others reference Reddit 
 **Thread format**
 
 - Title (max 60 characters):
-`Memo Highlights: Building a Deep-Search Pipeline in 3 Steps`
+  `Memo Highlights: Building a Deep-Search Pipeline in 3 Steps`
 - Body (100–150 words):
-    - Opening hook: State the problem in one sentence
-    - Three key points: Bullet out your memo’s takeaways
-    - Link: Full memo URL at the end
+  - Opening hook: State the problem in one sentence
+  - Three key points: Bullet out your memo’s takeaways
+  - Link: Full memo URL at the end
 - Call to action: “Questions? Share your challenges below!”
 
 **Engagement tips**
@@ -58,17 +56,21 @@ Google AI Overviews often parse and quote video transcripts. A short, direct vid
 **Script template (30–60 seconds)**
 
 - 0–5s: Hook
- 
+
   “Struggling to track AI citations? Here’s how in three steps.”
+
 - 5–20s: Bullet 1
 
   “Define representative prompts questions that mirror real reader queries.”
+
 - 20–35s: Bullet 2
 
   “Automate nightly API calls to record citations.”
+
 - 35–50s: Bullet 3
 
   “Chart weekly reference rates in Grafana and set alerts.”
+
 - 50–60s: Outro CTA
 
   “Full guide at memo.d.foundation/deep-search-pipeline. Link below!”
@@ -91,11 +93,11 @@ Quora’s Q&A structure maps directly to how LLMs organize knowledge.
 **Answer template (75–100 words)**
 
 1. Direct answer (2–3 sentences):
-“Reference rate is the percentage of questions in which an LLM cites your page.”
+   “Reference rate is the percentage of questions in which an LLM cites your page.”
 2. Brief rationale (1–2 sentences):
-“High reference rates signal to AI that your content is authoritative and structured.”
+   “High reference rates signal to AI that your content is authoritative and structured.”
 3. Read more link:
-“Learn more in our memo: memo.d.foundation/guides/reference-rate”.
+   “Learn more in our memo: memo.d.foundation/guides/reference-rate”.
 
 **Best practices**
 
@@ -105,11 +107,11 @@ Quora’s Q&A structure maps directly to how LLMs organize knowledge.
 
 ## Measuring seeding success
 
-| **Platform** | **What to watch** | **Tools to use** |
-| --- | --- | --- |
-| Reddit | Upvotes, comments, new AI citations for that memo | Profound, manual prompts |
-| YouTube | Views, watch-through rate, transcript hits | YouTube Analytics, Profound |
-| Quora | Views, upvotes, “linked source” clicks | Quora stats, Profound |
+| **Platform** | **What to watch**                                 | **Tools to use**            |
+| ------------ | ------------------------------------------------- | --------------------------- |
+| Reddit       | Upvotes, comments, new AI citations for that memo | Profound, manual prompts    |
+| YouTube      | Views, watch-through rate, transcript hits        | YouTube Analytics, Profound |
+| Quora        | Views, upvotes, “linked source” clicks            | Quora stats, Profound       |
 
 - Record metrics before posting.
 - Re-run your 20-prompt batch 24–48 hours later to gauge citation change.
@@ -136,4 +138,4 @@ Check if your memo gets cited more often in your GEO tracking tool or batch prom
 
 </aside>
 
-*Seeding is how you get your memo in front of both people and AI. Start small, use the templates, and watch your reference rates climb.*
+_Seeding is how you get your memo in front of both people and AI. Start small, use the templates, and watch your reference rates climb._

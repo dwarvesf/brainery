@@ -1,6 +1,8 @@
 ---
 title: Helping launch beCorporate enterprise ride-hailing service
 short_title: beGroup
+client: beGroup
+industry: "Enterprise ride-hailing, Vietnam"
 description: "We provided an augmented team for beGroup, Vietnam's popular ride-hailing platform, to help them launch their beCorporate enterprise service on a tight timeline while their in-house team focused on their core consumer app."
 date: 2020-11-18
 authors:

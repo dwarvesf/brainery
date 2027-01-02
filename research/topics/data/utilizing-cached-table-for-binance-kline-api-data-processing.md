@@ -50,9 +50,6 @@ The implementation of this approach consists of the following steps:
 2. Iterate through the 1-minute kline data for each symbol and store the relevant market data in the "market_data_symbols" table, including the fields mentioned earlier.
 3. By utilizing this cached table, the need to recalculate price peaks for an extensive date range is significantly reduced.
 4. Set up a cron job to periodically update the cached data, ensuring that the table remains up to date.
-5. The diagram below illustrates the flow of creating the market data table:
-
-![[utilizing-cached-table-for-binance-kline-api-data-processing.png|500]]
 
 ## Results and limitation
 

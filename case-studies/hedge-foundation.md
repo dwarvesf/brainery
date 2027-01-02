@@ -1,6 +1,8 @@
 ---
 title: Building a powerful crypto trading dashboard for professionals
 short_title: Hedge Foundation
+client: Hedge Foundation
+industry: "Crypto trading dashboard"
 description: We built Hedge Foundation, a powerful crypto trading dashboard that helps professional traders manage multiple accounts, track positions, and automate order execution in real-time across exchanges.
 date: 2022-06-17
 authors:

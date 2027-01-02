@@ -107,4 +107,4 @@ Let's close the gap together. This framework empowers you, whether you're in lab
 
 ---
 
-Read more: [P2P sharing: gossip protocol](/handbook/gossip)
+Read more: [P2P sharing: gossip protocol](../handbook/community/gossip.md)

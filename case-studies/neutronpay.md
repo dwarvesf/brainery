@@ -1,6 +1,8 @@
 ---
 title: "Neutronpay: Lightning Network payment solutions"
 short_title: Neutronpay
+client: Neutronpay
+industry: "Lightning Network payments"
 description: "We helped a fintech startup build a Lightning Network payment platform that enables fast, low-cost cryptocurrency transactions for businesses and individuals."
 date: 2024-12-09
 authors:

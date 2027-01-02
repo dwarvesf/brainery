@@ -1,6 +1,8 @@
 ---
 title: Building a complete tech system for small Vietnamese hotels
 short_title: Aharooms
+client: Aharooms
+industry: "Software for small hotels"
 description: We helped Aharooms create a suite of digital tools that enables small hotels in Vietnam to improve operations, increase bookings, and boost revenue, especially during the challenging COVID-19 period when adaptation was crucial.
 date: 2020-12-01
 authors:

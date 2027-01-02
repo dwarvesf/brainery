@@ -1,8 +1,8 @@
 ---
 draft: false
-title: Liquidity pool
-description: null
-date: null
+title: "Liquidity pools and how they work"
+description: "A liquidity pool is a pool of tokens locked in a smart contract."
+date: 2022-03-22
 author: Hien Le
 redirect:
   - /ZiMN8w
@@ -13,10 +13,6 @@ topic: digital-assets
 ## 1. What is a Liquidity Pool?
 
 Basically, a liquidity pool is a pool of tokens that are locked in a smart contract. Liquidity refers to the ease with which a token can be swapped with another. Anybody can provide liquidity into this single giant pool and earn a share of the trading fees based on their stake in it.
-
-The process could be illustrated by the picture below:
-
-![[Pasted image 20220322220453.png]]
 
 ## 2. How do Liquidity Pools work?
 

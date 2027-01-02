@@ -95,7 +95,7 @@ let transition = (state, input) =>
 
 ### States in the domain
 
-In Domain Driven Design (DDD) and in Event Storming, states do not seem to have a place in the domain. The likely reason is the separation of concerns between the behavior of commands and what gets updated in the aggregate. DDD does classify entities, such as customer statuses, and those classes carry business meaning. DDD says nothing about technical concerns: where state persists, where a transition should happen, or which effects should follow. For background, see [the overview of domain driven design](overview-of-domain-driven-design.md).
+In Domain Driven Design (DDD) and in Event Storming, states do not seem to have a place in the domain. The likely reason is the separation of concerns between the behavior of commands and what gets updated in the aggregate. DDD does classify entities, such as customer statuses, and those classes carry business meaning. DDD says nothing about technical concerns: where state persists, where a transition should happen, or which effects should follow. For background, see the overview of domain driven design.
 
 ## Finite-state transducers
 

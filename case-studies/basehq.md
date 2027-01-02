@@ -1,6 +1,8 @@
 ---
 title: Creating the first platform for Executive assistants
 short_title: BaseHQ
+client: BaseHQ
+industry: "Software for executive assistants"
 description: We worked with BaseHQ for two years to build and improve their software for executive assistants, helping them create new features and make their system faster and more reliable.
 date: 2021-08-06
 authors:

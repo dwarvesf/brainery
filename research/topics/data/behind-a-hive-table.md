@@ -49,7 +49,7 @@ Let's go back to the details of the table, the screenshot, SerDe is simply a Jav
 
 Now we know about SerDe, we've also created a table and know the details and the meaning of important attributes of the table. But what really happens when creating a table, meaning we know where the data for the table is stored in HDFS, but where the metadata for the table is stored? In other words, where is the information in the screenshot stored? The metadata of the table has to be persisted somewhere such that it can be looked up outside of this existing Hive session. When creating a Hive table the metadata of the table is stored in a database like MySQL or Oracle and it is called the metastore. Usually, MySQL is used in production setups. The metastore will only store the metadata information and not the data itself. The data itself will reside in HDFS. But how does Hive know where the database in MySQL resides? And how to connect to it? This information along with several other key properties are stored in the `hive-site.xml` file. The location of the file would vary from cluster to Cluster, for example, `hive-site.xml` can be found under the `/etc/hive/conf` directory.
 
-![](assets/behind-a-hive-table_hive-site.xml.webp)
+![](assets/behind-a-hive-table_hive-sitexml.webp)
 
 Here is the contents of `hive-site.xml`, the very first property is the connection URL property will list the URL for MySQL, where the metastore database will be stored. This file also has information about the JDBC driver to be used and other connection properties like username and password to connect to the database. Therefore, now reading this file, Hive knows exactly how to connect to the metastore database, where just the metadata for the hive tables and databases are stored.
 

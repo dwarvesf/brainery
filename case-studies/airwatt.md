@@ -1,6 +1,8 @@
 ---
 title: Creating a smart system to monitor electricity use
 short_title: AirWatt
+client: AirWatt
+industry: "Electricity monitoring, Vietnam"
 description: "We built AirWatt's system that uses artificial intelligence to track how businesses use electricity, helping them save money and prevent equipment problems."
 date: 2020-11-15
 authors:

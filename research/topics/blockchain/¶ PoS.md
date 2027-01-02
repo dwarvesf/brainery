@@ -31,7 +31,7 @@ PoS indicates that a person can mine or confirm block transactions according to 
 
 The first cryptocurrency to adopt the PoS method was Peercoin. Nxt, Blackcoin and then ShadowCoin.
 
-![](assets/pos_jouvtnm.png.webp)
+![](assets/pos_jouvtnmpng.webp)
 
 ## How proof of stake works
 
@@ -49,7 +49,7 @@ PoS seeks to solve the problem by reducing mining power to the percentage of coi
 
 #### Compare PoW and PoS
 
-![](assets/pos_xiuwh4m.png.webp)
+![](assets/pos_xiuwh4mpng.webp)
 
 ## About security
 

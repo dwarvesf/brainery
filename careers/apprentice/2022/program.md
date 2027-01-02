@@ -32,8 +32,6 @@ Working with us provides real-world experience where you will:
 - Develop professional skills through feedback and performance reviews from peers, mentors, and managers
 - Access additional learning resources and opportunities
 
-![Dwarves Foundation apprenticeship program roadmap and structure](assets/apprenticeship-program.webp)
-
 ## What you will learn & explore
 
 During your six months with us, you'll collaborate with our Dwarves on these key areas:

@@ -1,6 +1,6 @@
 ---
 draft: false
-title: Cameras in ThreeJS
+title: "Commonly used camera types in ThreeJS"
 description: "**ThreeJS** is a JavaScript 3D library that allows developers to develop and describe data in 3 dimensions, and then convert them into 2 dimensions and display them on [HTML Canvas](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement). [**Camera**](https://threejs.org/docs/index.html?q=camera#api/en/cameras/Camera) is one of the core elements of a ThreeJS project, beside [Scene](https://threejs.org/docs/index.html?q=scene#api/en/scenes/Scene), [Renderer](https://threejs.org/docs/index.html?q=renderer#api/en/renderers/WebGLRenderer) and 3D objects (can be formed with [Geometries](https://threejs.org/docs/index.html?q=geometry#api/en/geometries/BoxGeometry) and [Materials](https://threejs.org/docs/index.html?q=material#api/en/materials/MeshBasicMaterial))."
 date: 2022-09-15
 authors:
@@ -25,19 +25,19 @@ You cannot use the `Camera` class directly to initialize a new camera in ThreeJS
 
 The image below shows the object viewed in **perspective camera** (upper) and in **orthographic camera** (lower).
 
-![](assets/cameras-in-threejs_va74b4e.webp)
+![](https://memo.d.foundation/content/research/topics/frontend/ThreeJS/assets/cameras-in-threejs_va74b4e.webp)
 
 Place them into the **Oxyz** coordinate...
 
-![](assets/cameras-in-threejs_uioctax.webp)
+![](https://memo.d.foundation/content/research/topics/frontend/ThreeJS/assets/cameras-in-threejs_uioctax.webp)
 
 ### Perspective camera
 
-![](assets/cameras-in-threejs_oipfgw7.webp)
+![](https://memo.d.foundation/content/research/topics/frontend/ThreeJS/assets/cameras-in-threejs_oipfgw7.webp)
 
 Some crucial attributes:
 
-- **fov** (field of view): Camera frustum **vertical** field of view, i.e. the angle of the view in the yOz plane, in degree. The lower the number, the narrower the view. ![](assets/cameras-in-threejs_zkoiiim.webp)
+- **fov** (field of view): Camera frustum **vertical** field of view, i.e. the angle of the view in the yOz plane, in degree. The lower the number, the narrower the view. ![](https://memo.d.foundation/content/research/topics/frontend/ThreeJS/assets/cameras-in-threejs_zkoiiim.webp)
 - **near** and **far**: Clipping planes at 2 points on the z axis. Note that objects with z position outside the `(near, far)` interval will **not** be displayed.
 
 ```javascript
@@ -53,7 +53,7 @@ Perspective camera visualization from [r105.threejsfundamentals.org](https://r10
 
 ### Orthographic camera
 
-![](assets/cameras-in-threejs_cx1u9zi.webp)
+![](https://memo.d.foundation/content/research/topics/frontend/ThreeJS/assets/cameras-in-threejs_cx1u9zi.webp)
 
 Some crucial attributes:
 

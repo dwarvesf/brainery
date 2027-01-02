@@ -1,6 +1,8 @@
 ---
 title: "Kafi: making stock trading easier for everyone"
 short_title: Kafi - design
+client: Kafi
+industry: "Stock trading app design"
 description: We helped Kafi Securities rebuild their stock trading app to work better for both beginners and experienced traders, making investing more accessible for everyone.
 date: 2024-10-16
 authors:

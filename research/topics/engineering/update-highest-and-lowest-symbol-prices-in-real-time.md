@@ -46,12 +46,6 @@ The implementation of the approach involves the following steps:
 4. If a new low or high price is detected, update the corresponding second and third peaks for the symbol in the database.
 5. Employ appropriate locking mechanisms to ensure data consistency and prevent conflicts when users modify the date range or access the data concurrently.
 
-### Diagram
-
-A diagram depicting the flow of the implementation can be included here.
-
-![[update-highest-and-lowest-symbol-prices-in-real-time.png|500]]
-
 ## Results and limitations
 
 ### Results

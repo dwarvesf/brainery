@@ -66,13 +66,13 @@ Dwarves runs two tokens. ICY rewards contributions, and you can spend it or cash
 
 This is the draft internal map (v0) of \$icy play, based on the activities of our borderless software firm. It is written in tieubao's own voice.
 
-![DF protocol, ICY and DFG](assets/df-protocol-icy-dfg_💠-df-protocol,-$icy-and-$dfg-20231122144733966.webp)
+![DF protocol, ICY and DFG](assets/df-protocol-icy-dfg_-df-protocol-icy-and-dfg-20231122144733966.webp)
 
 Back in 2018, when I envisioned doing something unconventional with our setup, we introduced 💎 \$dfg. It came with a dream that everyone on the team can help build next generation software, stay cool making money and own something. I planned to step down and give more ownership to those who actually implement our projects by gradually distributing \$dfg to our grind chads.
 
 In 2020, we introduced 🧊 \$icy as a loyalty point system, so we can use it to tip and recognize others and encourage the culture of appreciation.
 
-![DF protocol, ICY and DFG, part two](assets/df-protocol-icy-dfg_💠-df-protocol,-$icy-and-$dfg-20231122144740106.webp)
+![DF protocol, ICY and DFG, part two](assets/df-protocol-icy-dfg_-df-protocol-icy-and-dfg-20231122144740106.webp)
 
 Now in 2023, the thing we are doing is building a protocol with its own economics. More concepts like proposal, voting and automated workflow will be introduced sooner or later. Hopefully the Dwarves brand can continue to thrive and we will all benefit from it. Enjoy the play 💻
 
@@ -312,7 +312,7 @@ With Coinbase Wallet ready and some ETH for gas fees, bridge your \$DFG to Base:
 
 1. Open the [DFG Bridge](https://bridge.d.foundation/), built by Jack, one of our community members. Connect your wallet.
 
-![The DFG bridge home page](assets/how-to-transfer-dfg-from-eth-to-base-for-staking_bridge.d.foundation.webp)
+![The DFG bridge home page](assets/how-to-transfer-dfg-from-eth-to-base-for-staking_bridgedfoundation.webp)
 
 2. After the wallet connects, your address shows in the blue box. Fill in:
    - In the "From" tab, select "DFG" for Token and "Ethereum" for Network.

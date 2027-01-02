@@ -35,23 +35,23 @@ Here are the key skills for working with clients:
 
 We're focusing on improving in these areas based on observations from client engagements:
 
-* Improve English (verbal/written): Actively work on skills for smoother client chats and fewer misunderstandings.
-* Develop EQ: Build self-awareness, empathy, and people skills for sensitive interactions and stronger relationships.
-* Sharpen attention to detail: Use personal checks and peer reviews for cleaner, more precise work.
-* Strengthen work planning: Utilize tools and methods to improve individual and team planning and adherence to timelines.
-* Ensure consistent results: Apply best practices and quality standards for greater consistency in quality and timeliness.
-* Elevate teamwork: Proactively communicate and collaborate across teams, particularly in challenging or cross-cultural contexts.
+- Improve English (verbal/written): Actively work on skills for smoother client chats and fewer misunderstandings.
+- Develop EQ: Build self-awareness, empathy, and people skills for sensitive interactions and stronger relationships.
+- Sharpen attention to detail: Use personal checks and peer reviews for cleaner, more precise work.
+- Strengthen work planning: Utilize tools and methods to improve individual and team planning and adherence to timelines.
+- Ensure consistent results: Apply best practices and quality standards for greater consistency in quality and timeliness.
+- Elevate teamwork: Proactively communicate and collaborate across teams, particularly in challenging or cross-cultural contexts.
 
 ### AI, LLMs, and human skills
 
 AI and LLMs change how we work, automating tasks. But human skills are more critical than ever. With AI, we need engineers who can:
 
-![](assets/skill-set-AI.png)
+![](assets/skill-set-ai.png)
 
-* Translate client needs: Understand the business context and turn complex needs into actionable AI requirements.
-* Guide AI use: Define problems, direct AI use, and ensure solutions align with client objectives and ethics.
-* Build relationships: Communicate effectively, manage expectations, and build lasting partnerships.
-* Adapt and innovate: Think creatively, solve ambiguous problems, and adapt to changes to leverage AI effectively and deliver innovation.
+- Translate client needs: Understand the business context and turn complex needs into actionable AI requirements.
+- Guide AI use: Define problems, direct AI use, and ensure solutions align with client objectives and ethics.
+- Build relationships: Communicate effectively, manage expectations, and build lasting partnerships.
+- Adapt and innovate: Think creatively, solve ambiguous problems, and adapt to changes to leverage AI effectively and deliver innovation.
 
 ### Aiming for excellence
 

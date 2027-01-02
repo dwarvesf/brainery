@@ -1,6 +1,6 @@
 ---
-title: Present more with Deckset
-description: null
+title: "Design less, present more with Deckset"
+description: "A Markdown-based presentation app for Mac that frees you from the burden of slide design."
 date: 2024-04-05
 authors:
   - bringastar
@@ -29,7 +29,7 @@ So let’s get started.
 
 ## Install Deckset
 
-![](assets/design-less-present-more-with-deckset._design-less-present-more-with-deckset_image5.webp)
+![](assets/design-less-present-more-with-deckset_design-less-present-more-with-deckset_image5.webp)
 
 To install Deckset, first download the [software version](https://drive.google.com/file/d/16aOzaQ6YxySsGEjCwVVDSVbt3dSYSdAT/view?usp=drive_link) compatible with your operating system from the Drive. Once the download is complete, run the installer and follow the on-screen instructions to complete the installation process.
 
@@ -89,13 +89,13 @@ $.ajax({
 
 You can customize the formatting of your content using the tools on the toolbar.
 
-![](assets/design-less-present-more-with-deckset._design-less-present-more-with-deckset_image2.webp)
+![](assets/design-less-present-more-with-deckset_design-less-present-more-with-deckset_image2.webp)
 
 ## Present your presentation
 
 When you're ready to present, simply click **Play** or **Rehearse** on the toolbar. Deckset will switch to full screen and you can navigate between slides using the arrow buttons or keyboard shortcuts.
 
-![](assets/design-less-present-more-with-deckset._design-less-present-more-with-deckset_image3.webp)
+![](assets/design-less-present-more-with-deckset_design-less-present-more-with-deckset_image3.webp)
 
 Deckset takes Markdown presentations to the next level with presenter mode. This mode provides a clean interface, showing the current and upcoming slides alongside the elapsed time. Even better, [presenter notes](https://docs.deckset.com/English.lproj/Presenting/presenter-notes.html) embedded within your Markdown text will appear below the slide in this view. It’s everything you could have wanted from a simple Markdown presentations experience.
 
@@ -109,7 +109,7 @@ Once you have finished presenting, select **File** > **Export Presentation...
 - **Markdown file:** This is a text-based file format that can be used to create and edit documents. It is a popular format for technical documentation and README files (optional).
 - **Image folder:** This folder will contain all of the images that are used in the document. The images should be in a format that is supported by Deckset, such as JPEG, PNG, or GIF.
 
-![](assets/design-less-present-more-with-deckset._design-less-present-more-with-deckset_image4.webp)
+![](assets/design-less-present-more-with-deckset_design-less-present-more-with-deckset_image4.webp)
 
 > **Note**: Markdown file and image folder must stay together to avoid missing images in your final presentation.
 

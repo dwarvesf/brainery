@@ -273,7 +273,6 @@ redirect:
   - /iF0lVg
   - /research/notes/throttling-pattern
   - /mCW16g
-  - /research/notes/circuit-breaker-pattern
   - /bNuXhA
   - /research/notes/command-query-responsibility-segregation-cqrs
   - /UAbbdA
@@ -308,14 +307,14 @@ LIMIT 5;
 
 - [Tech transfer framework](transfer.md): Moving research insights from labs to consulting deliverables effectively.
 - [Composing forward engineering newsletter](compose.md): Creating monthly tech research and trends summaries.
-- [Building a research-first community](../culture/building-a-research-first-community.md): Cultivating innovation and knowledge sharing culture.
+- Building a research-first community: Cultivating innovation and knowledge sharing culture.
 
 ### Research methods
 
-- [Good research starts with a good question](/topics/ux/good-research-starts-with-a-good-question): Foundation for conducting meaningful research.
-- [Research repositories should generate new knowledge](/topics/ux/research-repositories-should-generate-new-knowledge): Best practices for knowledge management.
-- [Landscape of UX research methods](/topics/ux/landscape-of-ux-research-methods): Comprehensive overview of research methodologies.
-- [Qualitative research excels at explanation](/topics/ux/Mixed Methods/qualitative-research-excels-at-explanation): Understanding when to use qualitative approaches.
+- Good research starts with a good question: Foundation for conducting meaningful research.
+- Research repositories should generate new knowledge: Best practices for knowledge management.
+- [Landscape of UX research methods](topics/ux/landscape-of-ux-research-methods.md): Comprehensive overview of research methodologies.
+- Qualitative research excels at explanation: Understanding when to use qualitative approaches.
 
 ### Tech domains
 
@@ -334,12 +333,12 @@ LIMIT 5;
 ### Knowledge sharing
 
 - [Forward engineering newsletter](/updates/forward): Monthly tech insights and trends publication.
-- [Tech radar](/radar): Technology assessment framework (adopt, trial, assess, hold).
+- [Tech radar](../handbook/community/radar.md): Technology assessment framework (adopt, trial, assess, hold).
 - [Build logs](/updates/build-log): Documenting experiments and learnings.
 
 ### Others
 
-- [RFC process](rfc): Request for comments and technical proposals.
+- RFC process: Request for comments and technical proposals.
 - [Research notes](notes): Quick insights and discoveries.
 - [Innovation & startups](/topics/innovation): Market trends and business opportunities.
 

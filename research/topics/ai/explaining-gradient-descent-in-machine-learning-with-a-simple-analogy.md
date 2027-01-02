@@ -1,6 +1,6 @@
 ---
 draft: false
-title: Explaining gradient descent in machine learning with a simple analogy
+title: "Gradient descent in machine learning, explained with a simple analogy"
 description: "Gradient descent is a fundamental optimization algorithm in machine learning. It's a way for models to learn from data and improve their accuracy by gradually adjusting their internal settings. Think of it like carefully descending a hill to find the lowest point, each small step you take brings you closer to the best possible solution."
 date: 2024-06-25
 authors:
@@ -48,8 +48,6 @@ Imagine you’re standing on a hill. The hill has many ups and downs, and your g
 **4. Looking around:** The computer checks how it’s doing and decides which way to adjust its guesses to make fewer mistakes.
 
 **5. Repeat:** The computer keeps adjusting its guesses little by little until it finds the best way to learn from the data, which is like you reaching the lowest point on the hill.
-
-![](assets/explaining-gradient-descent-with-a-simple-analogy.png)
 
 ### Gradient descent in simple terms
 

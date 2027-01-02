@@ -6,6 +6,7 @@ date: 2023-07-02
 github_id: R-Jim
 icy: 10
 redirect:
+  - /research/notes/circuit-breaker-pattern
   - /WMlbGA
 authors:
   - R-Jim

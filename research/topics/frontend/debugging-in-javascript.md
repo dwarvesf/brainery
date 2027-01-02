@@ -17,7 +17,7 @@ _This note focus on utilizing some of the **` console`** object methods and the 
 ## The `console` object
 
 The **` console`** object provides access to the browser's debugging console. You can view it by right-clicking on your Chrome browser, selecting **Inspect**, and choosing **Console** in the tab.
-![](assets/debugging-in-javascript_chrome_devtools's_console_tab.webp)
+![](assets/debugging-in-javascript_chrome_devtoolss_console_tab.webp)
 
 ### `console.log()`
 
@@ -103,8 +103,7 @@ console.dir(array);
         ... */
 ```
 
-Another useful difference in Chrome exists when sending **`DOM`** elements to the console:
-![console.dir() example](<console.dir()_example.jpg>)
+Another useful difference in Chrome exists when sending **`DOM`** elements to the console.
 
 ### `console.time()` and `console.timeEnd()`
 
