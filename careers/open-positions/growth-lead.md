@@ -2,7 +2,7 @@
 title: Growth lead
 short_title: 📈 Growth lead
 description: Lead growth initiatives for a research-first technology company. Build brand credibility through thought leadership, community engagement, and strategic content that showcases our technical expertise and innovations.
-date: 2025-05-30
+date: 2027-01-02
 authors:
   - tieubao
 tags:
@@ -28,7 +28,7 @@ Drive growth for a research-first technology company that builds brand through k
 
 Since 2015, we've been a research-focused technology firm that helps companies build top-notch software and invest in ambitious people pursuing world-changing innovations. We're profitable since day 1 and build our reputation through technical excellence and knowledge sharing.
 
-As a research-first company, we believe in [**building brand**](/build-log/company/brand) through substance: sharing discoveries, contributing to communities, and establishing thought leadership in emerging technologies.
+As a research-first company, we believe in **building brand** through substance: sharing discoveries, contributing to communities, and establishing thought leadership in emerging technologies.
 
 [Life at Dwarves](/careers/life) • [The manifesto](/careers/manifesto) • [Culture handbook](/careers/culture)
 

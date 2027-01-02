@@ -84,26 +84,16 @@ Here's the heart of it: we're looking for folks who live for tech, ship quality 
 
 ## Open roles at the forge
 
-We've got spots open for engineers, designers, marketers, and learners ready to grow. Whether you're a seasoned smith or just sharpening your skills, there's a place for you in our woodland.
-
-### Engineering
-
-- [💻 Software engineer - AI consulting](open-positions/software-engineer.md)
-- [🔧 Platform engineer](open-positions/platform-engineer.md)
+We are hiring for growth and sales, and we are looking for researchers in our community.
 
 ### Business
 
 - [📈 Growth lead](open-positions/growth-lead.md)
-- [🤝 Business manager](open-positions/business-manager.md)
 - [💼 Sales manager](open-positions/sales-manager.md)
-
-### Creative
-
-- [🎨 Comic artist & IP developer](open-positions/comic-artist.md)
 
 ### Community
 
-- [🔬 Community labs member](open-positions/community-labs-member.md) _Side gig with allowances and research perks_
+- [🔬 Community researcher](open-positions/community-labs-member.md) _Side gig with allowances and research perks_
 
 ### Apprenticeship program [Opening late 2025]
 
@@ -191,3 +181,11 @@ Building software is like crafting a fine axe, it takes skill, purpose, and a st
 ---
 
 Next: [Life at Dwarves](life.md)
+  - /bizdev-2025
+  - /careers/open-positions/business-manager
+  - /comic-2025
+  - /careers/open-positions/comic-artist
+  - /platform-2025
+  - /careers/open-positions/platform-engineer
+  - /ai-eng-2025
+  - /careers/open-positions/software-engineer

@@ -1,7 +1,7 @@
 ---
-title: Community labs member
+title: Community researcher
 description: Join our research community as a side gig contributor. Receive allowances and tooling perks to support tech research while earning rewards for valuable contributions to AI, blockchain, and emerging technology projects.
-date: 2025-05-30
+date: 2027-01-02
 authors:
   - tieubao
 tags:
@@ -17,7 +17,7 @@ type: company
 topic: company
 ---
 
-## We are hiring community labs members
+## We are looking for community researchers
 
 Join our research community as a side gig contributor. Receive allowances and tooling perks to support your tech research while earning rewards for valuable contributions to AI, blockchain, and emerging technology projects.
 

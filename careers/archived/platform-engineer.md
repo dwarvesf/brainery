@@ -1,4 +1,5 @@
 ---
+draft: true
 title: Platform engineer
 description: Build and maintain infrastructure for AI, blockchain, and agent systems. Design data pipelines, manage cloud platforms, and ensure reliability of complex distributed systems for cutting-edge technology projects.
 date: 2025-05-30
@@ -12,8 +13,6 @@ tags:
   - data-engineering
   - sre
   - full-time
-redirect:
-  - /platform-2025
 type: company
 topic: company
 ---
@@ -73,7 +72,7 @@ Want to see our research-first approach in action? Explore our [memo site](https
 
 ## Our interview process
 
-![](assets/hiring-process.png)
+![](../open-positions/assets/hiring-process.png)
 
 **Screening** • **Technical assessment** • **System design** • **Team interview** • **Offer**
 

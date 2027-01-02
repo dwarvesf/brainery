@@ -1,4 +1,5 @@
 ---
+draft: true
 title: Business development manager
 description: Drive business development for a research-first consulting firm. Identify market opportunities, build strategic partnerships, and develop client relationships that align with our technical expertise in emerging technologies.
 date: 2025-05-30
@@ -10,8 +11,6 @@ tags:
   - business-development
   - consulting
   - full-time
-redirect:
-  - /bizdev-2025
 type: company
 topic: company
 ---
@@ -69,7 +68,7 @@ Want to see our research-first approach in action? Explore our [memo site](https
 
 ## Our interview process
 
-![](assets/hiring-process.png)
+![](../open-positions/assets/hiring-process.png)
 
 **Screening** • **Portfolio review** • **Strategy discussion** • **Team interview** • **Offer**
 

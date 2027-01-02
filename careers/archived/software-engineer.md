@@ -1,4 +1,5 @@
 ---
+draft: true
 title: Software engineer - AI consulting
 short_title: 💻 Software engineer
 description: Join our AI consulting team to build intelligent systems and deliver AI solutions for clients. We're looking for experienced engineers who can ship production-ready AI applications and communicate complex concepts clearly.
@@ -12,8 +13,6 @@ tags:
   - consulting
   - software-engineer
   - full-time
-redirect:
-  - /ai-eng-2025
 type: company
 topic: company
 ---
@@ -70,7 +69,7 @@ Moving into the AI era, we're looking for talented engineers who can bridge trad
 
 ## Our interview process
 
-![](assets/hiring-process.png)
+![](../open-positions/assets/hiring-process.png)
 
 **Screening** • **Technical assessment** • **AI pairing session** • **Team interview** • **Offer**
 
