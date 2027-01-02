@@ -115,7 +115,7 @@ async function main() {
   } catch (err) {
     failed = err
   } finally {
-    rmSync(work, { recursive: true, force: true })
+    rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
   }
   if (failed) die(failed?.message || String(failed))
 
@@ -206,10 +206,14 @@ async function htmlToPdf() {
         loaded.cancel()
         throw err
       }
-      await session.cdp.send('Runtime.evaluate', {
+      const evalRes = await session.cdp.send('Runtime.evaluate', {
         expression: '(async () => { await document.fonts.ready; await Promise.all([...document.images].map((img) => img.complete ? 0 : new Promise((r) => { img.onload = r; img.onerror = r }))); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))) })()',
         awaitPromise: true,
       })
+      if (evalRes?.exceptionDetails) {
+        const desc = evalRes.exceptionDetails.exception?.description || evalRes.exceptionDetails.text || 'Runtime.evaluate exception'
+        throw new Error(`Runtime.evaluate failed for ${f}: ${desc}`)
+      }
       const res = await session.cdp.send('Page.printToPDF', {
         printBackground: true,
         preferCSSPageSize: true,
@@ -609,7 +613,9 @@ function createCdpClient(wsUrl, connectTimeoutMs = 15_000) {
       }
       const waitForEvent = (method, timeoutMs = 20_000) => {
         if (closed) {
-          return { promise: Promise.reject(new Error('CDP WebSocket closed')), cancel: () => {} }
+          const promise = Promise.reject(new Error('CDP WebSocket closed'))
+          promise.catch(() => {})
+          return { promise, cancel: () => {} }
         }
         let entry
         let timer
@@ -638,6 +644,7 @@ function createCdpClient(wsUrl, connectTimeoutMs = 15_000) {
           }, timeoutMs)
           timer.unref()
         })
+        promise.catch(() => {})
         const cancel = () => {
           if (done) return
           done = true

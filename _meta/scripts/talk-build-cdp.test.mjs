@@ -244,3 +244,94 @@ test('parallel rasterize builds an 8-slide deck that passes post-check T1 to T8'
     rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('CDP socket close mid-Page.navigate avoids unhandledRejection and prints remaining slides via fallback', { skip: skipBase }, () => {
+  const root = mkdtempSync(join(tmpdir(), 'tb-cdp-midnav-'))
+  try {
+    const logFile = join(root, 'events.log')
+    const fakeChrome = join(root, 'fake-chrome-mid-nav.mjs')
+    const pdfB64 = makePdf(1).toString('base64')
+    const pdfHex = makePdf(1).toString('hex')
+    writeFileSync(fakeChrome, `#!/usr/bin/env node
+import { createHash } from 'node:crypto'
+import { appendFileSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { basename } from 'node:path'
+
+const args = process.argv.slice(2)
+const log = (line) => appendFileSync(${JSON.stringify(logFile)}, line + '\\n')
+if (!args.some((a) => a.startsWith('--remote-debugging-port='))) {
+  const outArg = args.find((a) => a.startsWith('--print-to-pdf='))
+  if (!outArg) process.exit(1)
+  const out = outArg.slice('--print-to-pdf='.length)
+  log('FALLBACK:' + basename(out) + ':' + basename(args.at(-1) || ''))
+  writeFileSync(out, Buffer.from('${pdfHex}', 'hex'))
+  process.exit(0)
+}
+const sendFrame = (sock, obj) => {
+  const p = Buffer.from(JSON.stringify(obj), 'utf8')
+  const h = p.length < 126 ? Buffer.from([0x81, p.length]) : Buffer.from([0x81, 126, (p.length >> 8) & 255, p.length & 255])
+  sock.write(Buffer.concat([h, p]))
+}
+let navCount = 0
+const server = createServer((req, res) => {
+  const port = server.address().port
+  res.writeHead(200, { 'content-type': 'application/json' })
+  res.end(JSON.stringify([{ type: 'page', webSocketDebuggerUrl: 'ws://127.0.0.1:' + port + '/devtools/page/1' }]))
+})
+server.on('upgrade', (req, sock) => {
+  const accept = createHash('sha1').update(req.headers['sec-websocket-key'] + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64')
+  sock.write('HTTP/1.1 101 Switching Protocols\\r\\nUpgrade: websocket\\r\\nConnection: Upgrade\\r\\nSec-WebSocket-Accept: ' + accept + '\\r\\n\\r\\n')
+  let buf = Buffer.alloc(0)
+  sock.on('data', (chunk) => {
+    buf = Buffer.concat([buf, chunk])
+    while (buf.length >= 2) {
+      let len = buf[1] & 0x7f, off = 2
+      if (len === 126) { if (buf.length < 4) return; len = buf.readUInt16BE(2); off = 4 }
+      else if (len === 127) { if (buf.length < 10) return; len = buf.readUInt32BE(6); off = 10 }
+      if (buf.length < off + 4 + len) return
+      const mask = buf.subarray(off, off + 4)
+      const data = Buffer.from(buf.subarray(off + 4, off + 4 + len))
+      for (let i = 0; i < data.length; i++) data[i] ^= mask[i & 3]
+      buf = buf.subarray(off + 4 + len)
+      const msg = JSON.parse(data.toString('utf8'))
+      if (msg.method === 'Page.enable') sendFrame(sock, { id: msg.id, result: {} })
+      else if (msg.method === 'Page.navigate') {
+        const slide = basename(msg.params.url)
+        if (++navCount === 1) {
+          log('CDP_NAV:' + slide)
+          sendFrame(sock, { id: msg.id, result: { frameId: '1' } })
+          sendFrame(sock, { method: 'Page.loadEventFired', params: { timestamp: 1 } })
+        } else {
+          log('CDP_CRASH:' + slide)
+          sock.destroy(); server.close(); process.exit(1)
+        }
+      } else if (msg.method === 'Runtime.evaluate') sendFrame(sock, { id: msg.id, result: { result: { type: 'undefined' } } })
+      else if (msg.method === 'Page.printToPDF') { log('CDP_PDF:slide-01.html'); sendFrame(sock, { id: msg.id, result: { data: '${pdfB64}' } }) }
+    }
+  })
+})
+server.listen(0, '127.0.0.1', () => process.stderr.write('DevTools listening on ws://127.0.0.1:' + server.address().port + '/devtools/browser/mock\\n'))
+`)
+    chmodSync(fakeChrome, 0o755)
+    const { md, assetDir } = createTemplateDeck(root, 'midnav-deck', 3)
+    const r = spawnSync(process.execPath, [BUILD, md], { encoding: 'utf8', env: { ...process.env, TALK_CHROME: fakeChrome } })
+    assert.ok(r.status === 0 || r.status === 1, `talk-build died (${r.status}): ${r.stderr}`)
+    assert.doesNotMatch(r.stderr, /UnhandledPromiseRejection|ERR_UNHANDLED_REJECTION/, r.stderr)
+    assert.match(r.stdout, /warning: CDP session unavailable/, r.stdout)
+    assert.deepEqual(readFileSync(logFile, 'utf8').trim().split('\n'), [
+      'CDP_NAV:slide-01.html',
+      'CDP_PDF:slide-01.html',
+      'CDP_CRASH:slide-02.html',
+      'FALLBACK:page-02.pdf:slide-02.html',
+      'FALLBACK:page-03.pdf:slide-03.html',
+    ])
+    assert.match(spawnSync('pdfinfo', [join(assetDir, 'deck.pdf')], { encoding: 'utf8' }).stdout, /^Pages:\s+3$/m)
+    const slideLines = r.stdout.split('\n').filter((l) => /^slides\/slide-\d+\.webp\s/.test(l))
+    assert.deepEqual(slideLines.map((l) => l.split(/\s+/)[0]), ['slides/slide-01.webp', 'slides/slide-02.webp', 'slides/slide-03.webp'])
+    for (let i = 1; i <= 3; i++) assert.deepEqual(imageHeader(join(assetDir, 'slides', `slide-0${i}.webp`)), { type: 'webp', w: 3200, h: 1800 })
+    assert.deepEqual(imageHeader(join(assetDir, 'og.png')), { type: 'png', w: 1200, h: 630 })
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
