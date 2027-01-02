@@ -21,7 +21,7 @@ topic: platform-ops
 
 ## How it works
 
-![](assets/kubeseal-&-sops_kubeseal_&_sops.webp)
+![](assets/kubeseal-sops_kubeseal__sops.webp)
 
 - Source code repo: contains secret was encrypted by `sops`
 - Github action: use `sops` to decrypt secret and `kubeseal` to seal secret and push it to infrastructure repo

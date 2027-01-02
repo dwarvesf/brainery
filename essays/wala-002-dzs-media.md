@@ -40,7 +40,7 @@ Our visit to DZS Media was an eye-opening experience, and we are grateful to hav
 
 Til next WALA.
 
-![Dwarves team visiting DZS Media](assets/dzs-media-wala.webp)
+![Dwarves team visiting DZS Media](../journals/wala/assets/dzs-media-wala.webp)
 
 ---
 

@@ -31,7 +31,7 @@ Here is how it goes:
 
 1. Head on over to [DFG Bridge](https://bridge.d.foundation/), lovingly crafted by Jack, one of our awesome community members. Connect your wallet to the site.
 
-![](assets/how-to-transfer-dfg-from-eth-to-base-for-staking_bridge.d.foundation.webp)
+![](assets/how-to-transfer-dfg-from-eth-to-base-for-staking_bridgedfoundation.webp)
 
 2. Once your wallet is connected, your address will show up in the blue box, fill out these:
 

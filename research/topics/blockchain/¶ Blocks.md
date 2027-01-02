@@ -83,7 +83,7 @@ A final important note is that blocks themselves are bounded in size. Each block
 
 Mining is the term used for solving the number that is the nonce, the only number that can be changed in a block header. It is also the process the cryptocurrency's network uses if proof-of-work is used in the protocol.
 
-![](assets/blocks_qi5jtrd.png.webp)
+![](assets/blocks_qi5jtrdpng.webp)
 
 Cryptocurrency mining is commonly thought to be a complex mathematical problem; it is actually a random number generated through hashing. Hashing is the process of encrypting information using the encryption method a cryptocurrency uses. For example, Bitcoin uses SHA256 for its encryption algorithm. For a miner to generate the "winning" number, the mining program must use SHA 256 to hash random numbers and place them into the nonce to see if it is a match.
 

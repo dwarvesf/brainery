@@ -72,7 +72,7 @@ Have you ever read some repos with commit messages like above?
 
 While many repositories’ logs look like the former, there are exceptions. The Linux kernel and git itself are great examples. Look at Spring Boot, or any repository managed by Tim Pope. The contributors to these repositories know that a well-crafted git commit message is the best way to communicate context about a change to fellow developers (and indeed to their future selves). A diff will tell you what changed, but only the commit message can properly tell you why.
 
-Being known that, a project’s long-term success rests (among other things) on its maintainability, reviewing others commits and pull requests is also the big reason that you should [write great commit messages](/6304b82ed7d34f23a0e7e4fe381e7996).
+Being known that, a project’s long-term success rests (among other things) on its maintainability, reviewing others commits and pull requests is also the big reason that you should [write great commit messages](git-commit-message-convention.md).
 
 ## Pull request
 

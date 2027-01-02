@@ -1,6 +1,8 @@
 ---
 title: "Two engineers, a Chrome extension and a Slack app: how we shipped Relay's MVP"
 short_title: Relay
+client: Relay
+industry: "Team productivity tools"
 description: "Two Dwarves engineers built Relay's Chrome extension, web dashboard and Slack app for the US market, then shipped a Gmail add-on, plan tiers and weekly summaries with one engineer. 32 weekly changelogs, July 2021 to March 2022."
 date: 2021-04-29
 authors:

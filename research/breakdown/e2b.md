@@ -42,7 +42,7 @@ AI-powered development tools require secure, fast code execution platforms. Unli
 
 ### What is E2b?
 
-E2B is an open-source, secure cloud runtime designed for AI applications and agents[¹](https://e2b.dev/docs). The platform provides secure, isolated [sandboxes](<https://en.wikipedia.org/wiki/Sandbox_(computer_security)>) in the cloud where AI agents can execute code, access browsers, and use full operating system capabilities. E2B offers JavaScript/TypeScript and Python SDKs for creating and managing sandboxes, connecting LLMs, and executing code across multiple programming languages[¹](https://e2b.dev/docs).
+E2B is an open-source, secure cloud runtime designed for AI applications and agents[¹](https://e2b.dev/docs). The platform provides secure, isolated [sandboxes](https://en.wikipedia.org/wiki/Sandbox_%28computer_security%29) in the cloud where AI agents can execute code, access browsers, and use full operating system capabilities. E2B offers JavaScript/TypeScript and Python SDKs for creating and managing sandboxes, connecting LLMs, and executing code across multiple programming languages[¹](https://e2b.dev/docs).
 
 ```mermaid
 graph TB

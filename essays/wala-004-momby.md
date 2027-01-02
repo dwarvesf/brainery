@@ -40,7 +40,7 @@ _Hosted by Nikki - Dwarves' COO, and Thanh Pham - Engineering Manager, Dwarves h
 
 "Momby wasn't perfect at first, it only became more evident as we keep going. What we did best was to start it. Up to now, Momby has been well-received by the community, and we're lucky enough to have many new opportunities to test many new strategies for the product. Thanks to that imperfect start, the teammates that founded Momby trusted, and continued to stay to carry out the mission of serving the community."
 
-![](assets/momby.webp)
+![](../journals/wala/assets/momby.webp)
 
 ### Build your own path
 

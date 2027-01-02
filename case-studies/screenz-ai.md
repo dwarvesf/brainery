@@ -1,6 +1,8 @@
 ---
 title: AI for fast and fair talent search
 short_title: Screenz.ai
+client: Screenz.ai
+industry: "AI recruitment tool"
 description: AI for fast and fair talent search
 date: 2025-03-31
 authors:

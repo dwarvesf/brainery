@@ -1,6 +1,8 @@
 ---
 title: Building AI-powered search for online stores
 short_title: Search.io
+client: Search.io
+industry: "Search for online stores"
 description: We helped Search.io improve their dashboard, enhance their open-source tools, and create better interfaces for their plugins, helping online stores boost sales with smarter search.
 date: 2021-10-14
 authors:

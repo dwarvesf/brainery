@@ -1,6 +1,6 @@
 ---
 draft: false
-title: Blockchain bridge
+title: "Blockchain bridges: types and how they work"
 description: A comprehensive guide to understanding blockchain bridges, their types, and how they facilitate communication and asset transfers between different blockchain networks.
 date: 2022-06-21
 authors:
@@ -70,7 +70,7 @@ There is usually a group of validators that monitor the "mailbox" address on the
 
 Agents monitor events on the source chain and generate cryptographic proof of past events that have been recorded on that chain. These proofs are then relayed, along with block headers, to contracts (i.e. "clients") on the target chain, which then verify that a given event was logged and executed. perform an action after that verification. There is a requirement for some actors to "forward" block headers and proofs. Although users can “self-forward” transactions, there is a realistic assumption that forwarders will continuously forward data. This is a relatively secure bridge design because it ensures trustless validating distribution without trusting intermediate entities, but it is also resource intensive because developers have to build build a new smart contract on each new destination chain that parses the proofs of state from the source chain and the confirmation itself is a lot of gas.
 
-![](assets/blockchain-bridge_lightweight-client-&-relays.webp)
+![](assets/blockchain-bridge_lightweight-client-relays.webp)
 
 ### Liquidity network
 
@@ -104,7 +104,7 @@ Similar to Trilemma in terms of scalability, there exists a Trilemma of interope
 - The user makes a mistake when manipulating.
 - Congested or hacked chains will affect bridging.
 
-![](assets/blockchain-bridge_lock,-mint-and-burn.webp)
+![](assets/blockchain-bridge_lock-mint-and-burn.webp)
 
 One recent hack was Solana's Wormhole Bridge, where 120k wETH ($325 million USD) was stolen in the hack. And Vitalik himself must have a reputation for the lack of safety of the bridges.
 

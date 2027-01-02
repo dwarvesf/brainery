@@ -42,7 +42,7 @@ Thank you to the solid Nhu Phuong for hosting us and sharing 43 Factory's storie
 
 And you can definitely look forward to our next WALA.
 
-![Dwarves team at 43 Factory coffee shop](assets/43-factory-wala.webp)
+![Dwarves team at 43 Factory coffee shop](../journals/wala/assets/43-factory-wala.webp)
 
 ---
 

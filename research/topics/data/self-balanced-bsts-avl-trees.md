@@ -27,20 +27,20 @@ This series shows how a binary search tree keeps itself fast by balancing, with 
 ## What are trees?
 
 - A **tree** is a non-linear data structure used to represent the hierarchical relationship between a paretn node and a child node. Each node in the tree is connected to another node by directed edges.
-- ![](assets/self-balanced-bsts---avl-trees_a-tree-representation-of-a-team.webp)
-- ![](assets/self-balanced-bsts---avl-trees_a-tree-representation-of-a-file-system.webp)
+- ![](assets/self-balanced-bsts-avl-trees_a-tree-representation-of-a-team.webp)
+- ![](assets/self-balanced-bsts-avl-trees_a-tree-representation-of-a-file-system.webp)
 - Why do we use trees? The main advantage of using a tree over linear data structures like arrays or linked lists is that we do not have to search an element in linear team.
 
 ## Important terms related to trees
 
-- ![](assets/self-balanced-bsts---avl-trees_key-terminologies-in-a-tree-1.webp)
+- ![](assets/self-balanced-bsts-avl-trees_key-terminologies-in-a-tree-1.webp)
   - **Node**: The fundamental element of a tree. Each node has arbitrary data and two pointers that may point to null or its children.
   - **Edge**: Another fundamental part of a tree used to connect two nodes.
   - **Root**: The only node without incoming edges. It is the top node of a tree.
   - **Leaf**: A node that has no children.
   - **Path**: An ordered list of nodes that are connected by edges.
   - **Height of a node** : The number of edges(in this case levels, everytime we go down by an edge we are going down one level of a tree) on the longest downward path between the node itselft to a leaf or the total number of nodes in that path exclude the node we're calculating the height for. Height of a binary tree is height of the root node. One more view to look at height of a node is to focus only the sub-tree where the focused node is the root, so it's height is the maximum depths of nodes within that sub-tree
-- ![](assets/self-balanced-bsts---avl-trees_key-terminologies-in-a-tree-2.webp)
+- ![](assets/self-balanced-bsts-avl-trees_key-terminologies-in-a-tree-2.webp)
   - **Parent**: A node is said to be a parent node if it has outgoing edges to other nodes.
   - **Child**: A node that has incoming edges from another node is said to be the child of that node.
   - **Sibling**: Nodes that are children of the same parent are called sibling nodes.
@@ -53,16 +53,16 @@ This series shows how a binary search tree keeps itself fast by balancing, with 
   - **Non-binary trees**
     - A non-binary tree is a type of tree in which a node can have **more than two children**.
     - Examples: **2-3 trees**, **2-3-4 trees**,B-trees, B+ trees**, and **B\*\*\* trees are all examples of non-binary trees. But today, we will not care about these guys.
-    - ![](assets/self-balanced-bsts---avl-trees_non-binary-tree-example.webp)
+    - ![](assets/self-balanced-bsts-avl-trees_non-binary-tree-example.webp)
   - **Binary trees**
     - A binary tree is a type of tree in which each node has at **most two** children.
     - Examples: BSTs, AVL trees, and red-black trees are all examples of binary trees.
-    - ![](assets/self-balanced-bsts---avl-trees_binary-tree-example.webp)
+    - ![](assets/self-balanced-bsts-avl-trees_binary-tree-example.webp)
 
 ## Introduction to binary tree
 
 - As we discussed earlier, _a binary tree is a type of tree in which each node has at most two children_, which means a node in the binary tree can have one, two, or no children. These children are referred to as the **left child** and the **right child**. To give it a more general view, I would say every node in the tree all has a parent node, except the root or we could argue that parent of the root is nil or a nil node.
-- ![](assets/self-balanced-bsts---avl-trees_a-tree-node-example.webp) - We can code the above node as follows:
+- ![](assets/self-balanced-bsts-avl-trees_a-tree-node-example.webp) - We can code the above node as follows:
 
 ```go
 type Node[T any] struct {
@@ -102,23 +102,23 @@ type compareFunc[T any] func(T, T) int
 - There are many types of binary trees. Let’s discuss them one by one below.
   - **Complete binary tree**
     - This is a very important invariant of binary tree that we need to keep in mind. In a complete binary tree, in every level except possibly the last, is completely filled. All nodes on the left are filled first and the nodes on the right filled after, so all nodes in the last level are as far left as possible. So all internal nodes have exactly two children and all leaves are at the same level. A binary min/max heap is a great example of a complete binary tree.
-    - ![](assets/self-balanced-bsts---avl-trees_a-complete-binary-tree-example.webp)
+    - ![](assets/self-balanced-bsts-avl-trees_a-complete-binary-tree-example.webp)
   - **Full/Strict binary tree**
     - The full binary tree is a binary tree in which each node has exactly zero or two children.
-    - ![](assets/self-balanced-bsts---avl-trees_a-full-strict-binary-tree-example.webp)
+    - ![](assets/self-balanced-bsts-avl-trees_a-full-strict-binary-tree-example.webp)
   - **Perfect binary tree**
     - The perfect binary tree is a type of full binary tree in which each non-leaf node has exactly two child nodes. All leaf nodes have identical path lengths and all possible node slots are occupied.
-    - ![](assets/self-balanced-bsts---avl-trees_a-perfect-binary-tree-example.webp)
+    - ![](assets/self-balanced-bsts-avl-trees_a-perfect-binary-tree-example.webp)
   - **Right-skewed binary tree**
     - A binary tree in which either each node has a right child or no child (leaf) is called a **right-skewed binary tree**.
-    - ![](assets/self-balanced-bsts---avl-trees_a-right-skewed-binary-tree-example.webp)
+    - ![](assets/self-balanced-bsts-avl-trees_a-right-skewed-binary-tree-example.webp)
   - **Left-skewed binary tree**
     - A binary tree in which either each node has a left child or no child (leaf) is called a **left-skewed binary tree**.
-    - ![](assets/self-balanced-bsts---avl-trees_a-left-skewed-binary-tree-example.webp)
+    - ![](assets/self-balanced-bsts-avl-trees_a-left-skewed-binary-tree-example.webp)
   - **Height-balanced binary tree**
     - A **height-balanced binary tree** is a binary tree such that the left and right subtrees for any given node differ in height by a maximum one. AVL trees and red-black trees are examples of height-balanced trees.
     ```
     Note: Each complete binary tree is a height-blanaced binary tree
     ```
-    - ![](assets/self-balanced-bsts---avl-trees_a-height-balanced-binary-tree-example.webp)
+    - ![](assets/self-balanced-bsts-avl-trees_a-height-balanced-binary-tree-example.webp)
   -

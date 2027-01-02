@@ -1,6 +1,7 @@
 ---
 title: AI-powered consulting sprints for rapid clarity
 short_title: Discovery Inloop
+industry: "AI-powered consulting sprints"
 description: AI-powered consulting sprints for rapid clarity and breakthrough
 date: 2025-07-07
 authors:

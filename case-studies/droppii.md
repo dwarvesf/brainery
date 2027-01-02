@@ -1,6 +1,8 @@
 ---
 title: "Droppii v3 in ten weeks: rebuilding a 90-day rush on web, iOS and Android"
 short_title: Droppii
+client: Droppii
+industry: "E-commerce, dropshipping"
 description: "A Dwarves team shipped Droppii for Business v3 on web (10 October 2022) and mobile (20 October 2022), then spent a year on ERP screens, API tests and a shared frontend toolkit."
 date: 2024-01-03
 authors:

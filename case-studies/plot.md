@@ -1,6 +1,8 @@
 ---
 title: "Building a scalable social listening data pipeline"
 short_title: Plot
+client: Plot
+industry: "Social media data pipeline"
 description: We partnered with Plot to build a robust data pipeline that processes millions of social media posts daily, providing AI-powered insights into brand performance.
 date: 2025-07-01
 authors:
@@ -23,7 +25,7 @@ fit: 3
 
 **Industry**
 
-AI-powered tools forsocial media marketers
+AI-powered tools for social media marketers
 
 **Location**
 

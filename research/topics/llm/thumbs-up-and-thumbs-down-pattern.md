@@ -1,6 +1,6 @@
 ---
 draft: false
-title: Thumbs up and thumbs down pattern
+title: "Thumbs up and thumbs down feedback for LLMs"
 description: The article talks about how important human feedback is for making large language models better, especially using thumbs up and down. It explains the Pearson correlation coefficient, which measures how variables are related. The thumbs system is an easy way for users to show if responses are helpful or not, which encourages more feedback and keeps users engaged. This feedback helps improve training data and makes the models more accurate. The article includes examples in sentiment analysis for reviews and content moderation, showing how this feedback helps understand user opinions and filter out bad content on sites like YouTube and Twitter.
 date: 2024-07-12
 authors:
@@ -22,14 +22,14 @@ Collecting user feedback is importance for improving the accuracy and relevance 
 
 The Pearson correlation coefficient is a statistical measure that quantifies the strength and direction of the relationship between two variables. It ranges from -1 to +1, where +1 indicates a perfect **positive** linear relationship, -1 indicates a perfect **negative** linear relationship, and 0 indicates no linear relationship. This coefficient is widely used in various fields to understand how variables are related and to make predictions based on these relationships.
 
-![](assets/Pearson-correlation-coefficient.webp)
+![](assets/pearson-correlation-coefficient.webp)
 
 ## Thumbs up and thumbs down feedback
 
 - **Thumbs Up (Positive Feedback)**: When a user interacts with an LLM and receives a helpful, accurate, or satisfying response, they provide a "thumbs up" or a positive rating. This indicates that the LLM's output was valuable and aligned with the user's intent.
 - **Thumbs Down (Negative Feedback)**: Conversely, if a user receives an unhelpful, incorrect, offensive, or otherwise unsatisfactory response, they give a "thumbs down" or a negative rating. This feedback signals that the LLM's output needs improvement.
 
-![](assets/Google-feedback-form.webp)
+![](assets/google-feedback-form.webp)
 
 ## Simplifying user interaction and increasing engagement
 
@@ -41,11 +41,11 @@ The Pearson correlation coefficient is a statistical measure that quantifies the
 
 **Sentiment Analysis in Review Systems:** In sentiment analysis, using thumbs up and down can really help in figuring out if reviews are positive or negative. For example, an algorithm that sorts product reviews can use this simple feedback to get better at understanding how people feel. This makes it easier for the model to catch the subtle ways people express their opinions, leading to more accurate results.
 
-![](assets/Tiki-collect.webp)
+![](assets/tiki-collect.webp)
 
 **Content Moderation and Filtering:** In content moderation, using thumbs up and down feedback can help spot inappropriate or harmful stuff. When users give a thumbs down to something they don't like, the model learns to filter out similar content in the future. This feedback loop is key to keeping online spaces safe and positive. Platforms like YouTube and Twitter use likes and dislikes to manage and filter content. This feedback helps algorithms find trends, popular posts, and catch possible misinformation or harmful content.
 
-![](assets/Youtube-collect-form.webp)
+![](assets/youtube-collect-form.webp)
 
 ### Reference
 

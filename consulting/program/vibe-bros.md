@@ -74,8 +74,8 @@ No pressure, just a chat to make your platform as epic as your ideas.
 
 ---
 
-*Follow us on X ([@dwarvesf](https://x.com/dwarvesf)) for AI workflow tips and dope product hacks. DM us to talk about your MVP!*
+_Follow us on X ([@dwarvesf](https://x.com/dwarvesf)) for AI workflow tips and dope product hacks. DM us to talk about your MVP!_
 
 **Email**: <team@d.foundation>  
 **Phone**: (+1) 818 408 6969  
-**Telegram**: [dfoundation](t.me/dfoundation)  
+**Telegram**: [dfoundation](https://t.me/dfoundation)

@@ -44,7 +44,7 @@ My initial prompt was, "I want to track user visits to more pages. Currently, we
 
 A simple AI might have just started spitting out code. Instead, the master orchestrator analyzed the existing codebase and came back with questions. It had already figured out I only tracked one visit per session and laid out four possible interpretations of my request, from simply tracking more pages to adding deep engagement metrics. It recommended Option 1—tracking individual page navigations—and asked clarifying questions about API calls, privacy, and the admin dashboard.
 
-![alt text](assets/coding-agent-team-0.png)
+![alt text](https://memo.d.foundation/content/research/AI/assets/coding-agent-team-0.png)
 
 This initial back-and-forth was transformative. My vague idea became a concrete plan. I decided to track every page navigation, make a single API call per page to avoid spamming the server, and enhance the admin dashboard. The orchestrator documented this in a file, `final-requirements.md`, complete with timestamps and unique IDs for each requirement. This document became the source of truth for the entire project.
 
@@ -58,11 +58,11 @@ Next, the **Test Case Designer** spent fourteen minutes and 35 tool calls creati
 
 Only then did the **Feature Implementer** start writing code. It built the TypeScript interfaces, the tracking middleware, and the new dashboard components, with the explicit goal of making all the tests pass.
 
-![alt text](assets/coding-agent-team-1.png)
+![alt text](https://memo.d.foundation/content/research/AI/assets/coding-agent-team-1.png)
 
-Finally, the **QA Engineer** validated the whole implementation. It checked not only that the code worked but that it correctly fulfilled the original requirements from `final-requirements.md`. Did it track *all* page visits? Did it avoid duplicate API calls? Did the dashboard show meaningful insights? This phase wasn't just about finding bugs; it was about ensuring I had built what I'd set out to build.
+Finally, the **QA Engineer** validated the whole implementation. It checked not only that the code worked but that it correctly fulfilled the original requirements from `final-requirements.md`. Did it track _all_ page visits? Did it avoid duplicate API calls? Did the dashboard show meaningful insights? This phase wasn't just about finding bugs; it was about ensuring I had built what I'd set out to build.
 
-![alt text](assets/coding-agent-team-2.png)
+![alt text](https://memo.d.foundation/content/research/AI/assets/coding-agent-team-2.png)
 
 The result was a production-ready analytics system, complete with tests and documentation that explained not just what was built, but why.
 

@@ -30,7 +30,7 @@ An audit of the source repositories, status tables, and published benchmarks yie
 
 ## The architectural shift
 
-![Always-on sandbox versus Cloudflare Computer durable state with lazy compute {#fig-shift}](assets/cloudflare-computer-agent-runtime-fig1-state-vs-compute.svg 'Fig. 1. Keeping an always-on VM per agent couples idle cost to storage and widens blast radius. Cloudflare keeps authoritative files in a Durable Object that sleeps at zero cost and attaches compute only when a call runs.')
+![Always-on sandbox versus Cloudflare Computer durable state with lazy compute {#fig-shift}](assets/cloudflare-computer-agent-runtime-fig1-state-vs-compute.svg 'Keeping an always-on VM per agent couples idle cost to storage and widens blast radius. Cloudflare keeps authoritative files in a Durable Object that sleeps at zero cost and attaches compute only when a call runs.')
 
 Traditional agent sandboxes bind storage and compute to the same running machine. When an agent pauses for ten minutes waiting on an LLM response or a human click, the container continues holding allocated memory and disk. Security follows the same boundary: once generated code runs inside the sandbox, it can read environment variables or reach the open internet unless custom egress proxies sit around it.
 
@@ -55,7 +55,7 @@ Teams building production services in Q1 2027 should rely only on the first four
 
 ## Inside @cloudflare/computer: storage, runtimes, and the sync tax
 
-![Inside Cloudflare Computer topology {#fig-topology}](assets/cloudflare-computer-agent-runtime-fig2-runtime-topology.svg 'Fig. 2. CodemodeBackend reads SQLite directly over Workers RPC with no copy step. ContainerBackend mirrors the tree into Linux via computerd FUSE and syncs deltas by revision and chunk hash.')
+![Inside Cloudflare Computer topology {#fig-topology}](assets/cloudflare-computer-agent-runtime-fig2-runtime-topology.svg 'CodemodeBackend reads SQLite directly over Workers RPC with no copy step. ContainerBackend mirrors the tree into Linux via computerd FUSE and syncs deltas by revision and chunk hash.')
 
 A `Workspace` anchors on one Durable Object holding `vfs_nodes` and `vfs_blobs` in SQLite. Execution then splits along two paths with very different latency, isolation, and cost profiles.
 
@@ -99,7 +99,7 @@ While `@cloudflare/computer` handles workspace storage and compute isolation, [c
 
 ### Optimistic human-in-the-loop approval
 
-![Synchronous blocking versus Gatekeeper optimistic approval {#fig-gatekeeper}](assets/cloudflare-computer-agent-runtime-fig3-gatekeeper-loop.svg 'Fig. 3. Synchronous approval pauses an agent on the first external write and pushes frustrated users toward auto-approve. Gatekeeper simulates write outcomes locally so the agent finishes the workflow, then queues real side effects for one batch review.')
+![Synchronous blocking versus Gatekeeper optimistic approval {#fig-gatekeeper}](assets/cloudflare-computer-agent-runtime-fig3-gatekeeper-loop.svg 'Synchronous approval pauses an agent on the first external write and pushes frustrated users toward auto-approve. Gatekeeper simulates write outcomes locally so the agent finishes the workflow, then queues real side effects for one batch review.')
 
 Every external resource (GitHub, Google Docs, Slack, internal APIs) connects through a dedicated **Gatekeeper Worker**, acting like an OS device driver. It manages OAuth, restricts permissions to the exact file or repository attached by the user, and records an audit trail of every call.
 

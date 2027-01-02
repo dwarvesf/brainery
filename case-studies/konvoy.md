@@ -1,6 +1,8 @@
 ---
 title: Making keg management smarter for breweries
 short_title: Konvoy
+client: Konvoy
+industry: "Keg management, Australia"
 description: We helped Konvoy create technology that makes tracking and managing beer kegs simple and efficient. Their solution combines smart tracking with flexible rental options to help breweries save money and reduce lost kegs.
 date: 2023-09-14
 authors:
