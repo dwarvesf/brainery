@@ -67,6 +67,14 @@ redirect:
   - /Agto4A
   - /careers/internship
   - /mtXKmg
+  - /bizdev-2025
+  - /careers/open-positions/business-manager
+  - /comic-2025
+  - /careers/open-positions/comic-artist
+  - /platform-2025
+  - /careers/open-positions/platform-engineer
+  - /ai-eng-2025
+  - /careers/open-positions/software-engineer
 type: company
 topic: company
 landing: true
@@ -181,12 +189,3 @@ Building software is like crafting a fine axe, it takes skill, purpose, and a st
 ---
 
 Next: [Life at Dwarves](life.md)
-
-- /bizdev-2025
-- /careers/open-positions/business-manager
-- /comic-2025
-- /careers/open-positions/comic-artist
-- /platform-2025
-- /careers/open-positions/platform-engineer
-- /ai-eng-2025
-- /careers/open-positions/software-engineer
