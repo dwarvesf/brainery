@@ -118,7 +118,7 @@ Chat with current community members about collaboration style and research inter
 
 > **🤘 [Join our Discord](https://discord.gg/dfoundation) and ping a mod or open a support ticket to get started**
 >
-> *Alternative: [Email us](mailto:hr@d.foundation) if you prefer traditional application*
+> _Alternative: [Email us](mailto:hr@d.foundation) if you prefer traditional application_
 
 ---
 
